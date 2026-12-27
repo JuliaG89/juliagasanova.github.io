@@ -6,35 +6,38 @@
     <title>Julia Gasanova | Product, Data & Technology Strategy</title>
     
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Bridging Business, Data & Technology to create Digital Products that work. Focused on Business Analysis, Process Optimization & Automation, Product Development, Data Strategy, Engineering & Analytics, Solution Architecture, Technology Leadership & Delivery">
+    <meta name="description" content="Bridging Business, Data & Technology to create Digital Products that work. Focused on Business Analysis, Process Optimisation & Automation, Product Development, Data Strategy, Engineering & Analytics, Solution Architecture, Technology Leadership & Delivery">
     <meta name="keywords" content="Julia Gasanova, IT Consultant, Business Analyst, Product Owner, Business Analysis, Product Management, Digital Transformation, Technology Consulting, Solution Architecture, Data & Analytics, Automation, AI">
     <meta name="author" content="Julia Gasanova">
     <meta name="robots" content="index, follow">
     
     <!-- Open Graph / Social Media Tags -->
     <meta property="og:title" content="Julia Gasanova | Bridging Business, Data & Technology to create Digital Products that work">
-    <meta property="og:description" content="Translating business needs into reliable and impactful solutions. Business Analysis - Process Optimization & Automation - Product Development - Data Strategy, Engineering & Analytics - Solution Architecture - Technology Leadership & Delivery.">
+    <meta property="og:description" content="Translating business needs into reliable and impactful solutions. Business Analysis - Process Optimisation & Automation - Product Development - Data Strategy, Engineering & Analytics - Solution Architecture - Technology Leadership & Delivery.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://juliagasanova.eu/">
+    <meta property="og:image" content="https://juliagasanova.eu/img/preview-en.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Julia Gasanova, IT consultant">
     <meta property="og:site_name" content="Julia Gasanova Personal Website">
     
     <!-- Twitter Card Tags -->
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://juliagasanova.eu/img/preview-en.jpg">
     <meta name="twitter:title" content="Julia Gasanova | Bridging Business, Data & Technology to create Digital Products that work">
-    <meta name="twitter:description" content="Translating business needs into reliable and impactful solutions. Business Analysis - Process Optimization & Automation - Product Development - Data Strategy, Engineering & Analytics - Solution Architecture - Technology Leadership & Delivery.">
+    <meta name="twitter:description" content="Translating business needs into reliable and impactful solutions. Business Analysis - Process Optimisation & Automation - Product Development - Data Strategy, Engineering & Analytics - Solution Architecture - Technology Leadership & Delivery.">
     
-    <!-- Fonts: linked here (not @import in the CSS) so the browser can load them in parallel -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Unbounded (headings) and Golos Text (body text) are the site's typefaces; Inter
-         loads in the same request purely as a fallback if either fails - and since
-         Inter is so common elsewhere on the web, many visitors already have it
-         cached, so it appears almost instantly when it's needed. -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Golos+Text:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="styles/style.css">
+    <!-- Fonts are hosted on this site (declared in style.css) and loaded early -->
+    <link rel="preload" href="fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="img/main_img.webp" as="image" type="image/webp">
+    <link rel="stylesheet" href="styles/style.css?v=20261227-4">
     <noscript>
         <style>
-            /* Without JavaScript: static navigation and no (non-working) language selector */
-            .language-selector {
+            /* Without JavaScript: static navigation and no (non-working) language selector or chat button */
+            .language-selector,
+            .chat {
                 display: none !important;
             }
 
@@ -122,7 +125,7 @@
         </button>
         <!-- logo: desktop left, mobile centered (styles.css section 05) -->
         <a href="#general" class="nav-logo-link">
-            <img src="img/logo.png" class="nav-logo" alt="Julia Gasanova logo" width="67" height="40" loading="eager" decoding="async">
+            <img src="img/logo.webp" class="nav-logo" alt="Julia Gasanova logo" width="67" height="40" loading="eager" decoding="async">
         </a>
         <!-- mobile-only language selector (top right on mobile) -->
         <div class="language-selector mobile-only">
@@ -136,10 +139,11 @@
         <div class="nav-links">
             <a class="nav-link" href="#general">About me</a>
             <a class="nav-link" href="#services">Services</a>
-            <a class="nav-link" href="#expertise">Areas of Expertise</a>
             <a class="nav-link" href="#projects">Projects</a>
+            <a class="nav-link" href="#expertise">Areas of Expertise</a>
             <a class="nav-link" href="#academbg">Academic Background</a>
-            <a class="nav-link" href="#contact">Contact information</a>
+            <a class="nav-link" href="pricing.html">Pricing</a>
+            <a class="nav-link nav-contact" href="#contact">Contact me</a>
             <noscript><a class="nav-link" href="sk/index.html" hreflang="sk">SK</a></noscript>
         </div>
         <!-- language selector (right side on desktop) -->
@@ -153,26 +157,35 @@
     </nav>
 
     <!-- HERO -->
-    <header id="general" class="hero">
+    <header id="general" class="hero hero-landing">
         <div class="hero-content">
-            <h1>Julia Gasanova</h1>
+            <div class="hero-text">
+                <h1><span class="hero-name">Julia Gasanova</span> <span class="hero-headline">I connect business, data and technology to create digital products that work</span></h1>
+            </div>
             <div class="profile-img hero-portrait">
                 <figure>
-                    <img src="img/portrait.png" alt="Julia Gasanova | Bridging Business, Data & Technology" class="portrait-img">
+                    <img src="img/portrait.webp" width="732" height="985" fetchpriority="high" alt="Julia Gasanova | Bridging Business, Data & Technology" class="portrait-img">
                 </figure>
             </div>
-            <p>
-                As an IT consultant, I help organisations turn ideas and business needs into practical digital products that work. My primary focus today is business analysis, product management and development, data strategy, technology strategy, and the high-level design of digital solutions.
-            </p>
-            <p>
-                My background is built on over 15 years of experience in digital product development, combining analytical and product thinking, data expertise, software engineering, and technology leadership across the full lifecycle of digital solutions - from understanding business needs and designing solutions to implementation and long-term improvement. I have delivered solutions under tight deadlines, technical constraints, and limited budgets. This has taught me to see the bigger picture, find practical solutions, and focus on what really matters.
-            </p>
-            <p>
-                My experience includes process optimisation, business automation, legacy system modernisation, data and integration solutions, digital transformation, and AI-powered solutions. 
-            </p>
-            <p>
-                Throughout my career, my work has focused on solving real-life problems through collaboration with people and the continuous development of ideas.
-            </p>
+            <div class="hero-intro">
+                <p>
+                    As an IT consultant, I help organisations turn ideas and business needs into practical digital products that work. My primary focus today is business analysis, product management and development, data strategy, technology strategy, and the high-level design of digital solutions.
+                </p>
+                <p>
+                    My background is built on over 15 years of experience in digital product development, combining analytical and product thinking, data expertise, software engineering, and technology leadership across the full lifecycle of digital solutions - from understanding business needs and designing solutions to implementation and long-term improvement. I have delivered projects under tight deadlines, technical constraints, and limited budgets. This has taught me to see the bigger picture, find practical solutions, and focus on what really matters.
+                </p>
+                <p>
+                    My experience includes process optimisation, business automation, legacy system modernisation, data and integration solutions, digital transformation, and AI-powered solutions. 
+                </p>
+                <p>
+                    Throughout my career, my work has focused on solving real-life problems through collaboration with people and the continuous development of ideas.
+                </p>
+            </div>
+            <div class="hero-actions">
+                <a class="pricing-button" href="#contact">Work with me</a>
+                <a class="hero-secondary" href="#services">View services</a>
+                <a class="hero-secondary" href="#projects">See projects</a>
+            </div>
         </div>
     </header>
 
@@ -182,163 +195,120 @@
         
         <div class="services-grid">
             <div class="service-item">
-                <h3>Business Analysis</h3>
-                <p>Understand business needs, identify problems and opportunities for improvement, and translate them into clear requirements for digital solutions. Analyse and model business processes, discover and validate requirements, and help stakeholders align on priorities and goals to ensure that solutions address the right problems.</p>
-            </div>
-            
-            <div class="service-item">
-                <h3>Product Development & Management</h3>
-                <p>Evaluate product ideas based on business goals, profitability, required effort, and implementation feasibility. Test assumptions, explore alternatives, and identify practical solutions that work within real-world constraints. Define product strategy and roadmaps, adapt to changing needs, manage and prioritize the product backlog, guide development, and evaluate results to inform further improvements.</p>
-            </div>
-            
-            <div class="service-item">
-                <h3>Data Strategy, Engineering & Analytics</h3>
-                <p>Analyse existing data and business use cases, identify data quality issues, and improve data consistency and reliability. Design suitable data architectures, build data pipelines and integrations, and develop reports and analytics that make complex information clear and actionable. Turn fragmented data into a structured, transparent, and reliable foundation for better business decisions.</p>
-            </div>
-            
-            <div class="service-item">
-                <h3>Solution Architecture & Technology Strategy</h3>
-                <p>Find the right technologies and design solutions that fit business needs. Create new architectures, improve existing ones, and make informed technology decisions that balance functionality, cost, scalability, and long-term sustainability.</p>
-            </div>
-            
-            <div class="service-item">
-                <h3>Digital Transformation & Modernization</h3>
-                <p>Analyse legacy systems, identify business and technology gaps, and uncover opportunities for improvement and the adoption of new technologies. Define practical transformation roadmaps, assess and integrate suitable solutions, and measure outcomes to ensure business value while balancing risks and technical constraints.</p>
-            </div>
-            
-            <div class="service-item">
-                <h3>Technology Leadership & Delivery</h3>
-                <p>Connect business goals with technical execution. Align stakeholders, guide and mentor teams, and lead initiatives from idea to implementation, providing strategic direction and ensuring that solutions deliver real business value.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- ABOUT GENERAL -->
-    <section id="expertise" class="about-general dark">
-        <h2 id="block-heading">Areas of Expertise</h2>
-        
-        <div class="expertise-columns">
-            <div class="expertise-left">
-                <div class="skills-list">
-                    <b>Leadership & Cross-Functional Skills:</b>
-                    <ul>
-                        <li>Strategic planning and roadmap definition</li>
-                        <li>Project planning and delivery management</li>
-                        <li>Stakeholder communication and management</li>
-                        <li>Cross-functional collaboration</li>
-                        <li>Agile and Waterfall methodologies</li>
-                        <li>Prioritisation and backlog management</li>
-                        <li>Team leadership, mentoring, and knowledge sharing</li>
-                        <li>End-to-end delivery ownership</li>
-                        <li>Change management and organisational transformation</li>
-                        <li>Decision-making under uncertainty</li>
-                    </ul>
-                     <b>Business Analysis:</b>
-                    <ul>
-                        <li>Requirements elicitation, analysis, and management</li>
-                        <li>Business process analysis and optimisation</li>
-                        <li>Workflow and system interaction modelling</li>
-                        <li>Functional specifications, use cases, and feature definitions</li>
-                        <li>Impact analysis and solution evaluation</li>
-                        <li>Workshop facilitation and stakeholder alignment</li>
-                        <li>Requirements traceability across the SDLC</li>
-                        <li>Technical documentation and communication</li>
-                    </ul>
-                    <b>Artificial Intelligence & Machine Learning:</b>
-                    <ul>
-                        <li>Neural network development and training</li>
-                        <li>AI-assisted software development</li>
-                        <li>Chatbot and AI agent design and implementation</li>
-                        <li>Prompt engineering and optimisation</li>
-                        <li>AI solution evaluation and adoption</li>
-                        <li>AI integration and business process automation</li>
-                    </ul>
-                     <b>Data Architecture & Engineering:</b>
-                    <ul>
-                        <li>Data architecture and modelling</li>
-                        <li>SQL and NoSQL databases</li>
-                        <li>ETL/ELT design and optimisation</li>
-                        <li>Data pipeline development and orchestration</li>
-                        <li>Data warehousing and data lake solutions</li>
-                        <li>Data integration across systems</li>
-                        <li>Data quality and governance</li>
-                        <li>Query optimisation and performance tuning</li>
-                        <li>Data workflow monitoring and troubleshooting</li>
-                    </ul>
-                    <b>Data Analysis & Data Science:</b>
-                    <ul>
-                        <li>Data collection, preparation, and validation</li>
-                        <li>Exploratory data analysis and descriptive statistics</li>
-                        <li>Pattern, trend, and anomaly detection</li>
-                        <li>Statistical analysis and hypothesis testing</li>
-                        <li>Forecasting and predictive modelling</li>
-                        <li>KPI definition and performance measurement</li>
-                        <li>Business and operational reporting</li>
-                        <li>Ad-hoc analytical investigations</li>
-                    </ul>
+                <div class="service-summary">
+                    <h3>Business Analysis</h3>
+                    <p>Identification of actual business needs and pain points, and translating them into practical optimisation proposals and clear requirements for digital products and services.</p>
                 </div>
-            </div> 
-            <div class="expertise-right">
-                <div class="skills-list">
-                    <b>Software Architecture:</b>
-                    <ul>
-                        <li>System and software architecture design</li>
-                        <li>Technology evaluation and selection</li>
-                        <li>Domain-Driven Design (DDD)</li>
-                        <li>Distributed and microservices architectures</li>
-                        <li>Event-driven and asynchronous systems</li>
-                        <li>API-first and integration architectures</li>
-                        <li>Cloud-native and serverless solutions</li>
-                        <li>Scalability, availability, and fault-tolerance design</li>
-                    </ul>
-                    <b>Software Engineering:</b>
-                    <ul>
-                        <li>Full software development lifecycle (SDLC)</li>
-                        <li>Object-oriented, functional, and modular design principles</li>
-                        <li>Data structures and algorithms</li>
-                        <li>Debugging, troubleshooting, and root-cause analysis</li>
-                        <li>Performance optimisation and technical debt reduction</li>
-                        <li>Legacy system modernisation</li>
-                        <li>Web application development</li>
-                        <li>API and integration development</li>
-                        <li>Automated testing practices</li>
-                        <li>CI/CD and deployment automation</li>
-                        <li>Production support and issue resolution</li>
-                    </ul>
-                    <b>Technologies & Tools:</b>
-                    <ul class="tech-list">
-                        <li><b>Cloud technologies:</b> AWS, Azure, Oracle Cloud</li>
-                        <li><b>Programming languages:</b> JavaScript, C#, Java, Python, PHP, Delphi, C++</li>
-                        <li><b>Web technologies:</b> ASP.NET, Oracle APEX, HTML, CSS, Bootstrap, Angular, jQuery</li>
-                        <li><b>APIs:</b> SOAP, REST, RESTful, GraphQL</li>
-                        <li><b>Databases:</b> Oracle, MySQL, MS SQL Server, PostgreSQL, MongoDB, DynamoDB; SQL, PL/SQL</li>
-                        <li><b>Data Processing & Distributed Systems:</b> Apache Kafka, Apache Spark, Databricks, Hadoop, Amazon Kinesis, AWS Glue</li>
-                        <li><b>ETL/ELT & Orchestration:</b> dbt, Oracle Data Integrator (ODI), Apache Airflow</li>
-                        <li><b>Data Warehousing & Storage:</b> Snowflake, Amazon S3, Amazon Athena, Amazon Redshift</li>
-                        <li><b>BI & Reporting Tools:</b> Oracle BI, Power BI, Tableau, Qlik</li>
-                        <li><b>Diagrams/architecture:</b> ER, UML, Flowchart, BPMN diagrams</li>
-                        <li><b>Version control:</b> Git, SVN</li>
-                        <li><b>CI/CD pipelines:</b> Jenkins, GitHub Actions</li>
-                        <li><b>Project management:</b> JIRA, Confluence, Redmine, DevOps</li>
-                        <li><b>Operating systems:</b> Windows, Linux</li>
-                    </ul>
-                </div>
+                <details class="service-more">
+                    <summary><span class="when-closed">More</span><span class="when-open">Less</span><span class="sr-only">: Business Analysis</span></summary>
+                    <div class="service-text">
+                        <ul class="service-points card-points">
+                            <li>Active engagement with stakeholders and senior management.</li>
+                            <li>Analysis and modelling of business processes to identify bottlenecks, gaps and opportunities for improvement.</li>
+                            <li>Requirements gathering, documentation and validation, including the preparation of functional specifications.</li>
+                            <li>Testing and evaluation to verify that the final outcome addresses the right problems.</li>
+                        </ul>
+                        <p>Thorough business analysis is one of the most critical tasks in any initiative involving automation or the development of digital products. Understanding exactly what problem is being solved, for whom, and how to properly evaluate the outcome is key to success. Subsequent technical implementation depends significantly on the work carried out at this stage.</p>
+                        <p>I have extensive experience in conducting in-depth root cause analysis, identifying the underlying causes of problems and defining the right objectives. Every digital initiative begins with the right questions. I know what to ask, whom to ask, and how to translate the answers into a clear set of requirements.</p>
+                    </div>
+                </details>
             </div>
+            
+            <div class="service-item">
+                <div class="service-summary">
+                    <h3>Product Development & Management</h3>
+                    <p>Development of a product strategy and a step-by-step implementation plan, with support provided at every stage and flexible adaptation to changes along the way.</p>
+                </div>
+                <details class="service-more">
+                    <summary><span class="when-closed">More</span><span class="when-open">Less</span><span class="sr-only">: Product Development &amp; Management</span></summary>
+                    <div class="service-text">
+                        <ul class="service-points card-points">
+                            <li>Evaluation of product ideas and opportunities based on business value, expected benefits, costs, required effort and technical feasibility.</li>
+                            <li>Testing assumptions, exploring alternatives and identifying practical solutions that work within real-world constraints.</li>
+                            <li>Setting priorities, managing competing priorities and conflicting requirements, and adapting to change.</li>
+                            <li>Bridging the gap between business stakeholders and technical teams, including backlog management.</li>
+                        </ul>
+                        <p>Developing a digital product requires a balance between business vision and technical realities. To define the right direction for a product, it is important to understand its users, their needs and the business as a whole. Setting the right priorities and achieving the desired goals also requires an understanding of technical limitations and the ability to find workable compromises.</p>
+                        <p>I have hands-on experience at every stage of the digital product lifecycle. I am equally fluent in the language of business and the language of technology. I know how to look at a product through the eyes of a user, rather than just those of a developer. I am inventive when it comes to finding solutions, drawing on years of experience navigating complex challenges under strict constraints.</p>
+                    </div>
+                </details>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-summary">
+                    <h3>Data Strategy, Engineering & Analytics</h3>
+                    <p>Transformation of raw, messy and highly disparate data from various sources into a reliable foundation for decision-making, as well as clear reports that provide a complete picture.</p>
+                </div>
+                <details class="service-more">
+                    <summary><span class="when-closed">More</span><span class="when-open">Less</span><span class="sr-only">: Data Strategy, Engineering &amp; Analytics</span></summary>
+                    <div class="service-text">
+                        <ul class="service-points card-points">
+                            <li>Establishment of data governance practices, data quality improvement and control.</li>
+                            <li>Development of a robust data architecture that aligns with actual requirements and objectives.</li>
+                            <li>Development of data pipelines and data flows for moving and processing large volumes of data.</li>
+                            <li>Transformation of data into reports and business-relevant insights that enable informed decision-making.</li>
+                        </ul>
+                        <p>Data is more important today than ever before. It is the foundation of many digital solutions, including AI. Data also represents significant value, which brings with it an obligation to protect it properly.</p>
+                        <p>All the projects I have worked on have been, in one way or another, related to data. I know how to look beyond the surface, understand data and turn it into something valuable. I have worked with sensitive data in highly regulated industries, so data quality and proper data protection practices are more than just buzzwords to me.</p>
+                    </div>
+                </details>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-summary">
+                    <h3>Technology Strategy & Digital Transformation</h3>
+                    <p>Development and implementation of effective, cost-efficient digital solutions tailored to business needs.</p>
+                </div>
+                <details class="service-more">
+                    <summary><span class="when-closed">More</span><span class="when-open">Less</span><span class="sr-only">: Technology Strategy &amp; Digital Transformation</span></summary>
+                    <div class="service-text">
+                        <ul class="service-points card-points">
+                            <li>Evaluating and selecting technologies based on existing requirements and constraints.</li>
+                            <li>Developing high-level and detailed solution architectures.</li>
+                            <li>Reverse engineering, modernisation or replacement of legacy solutions.</li>
+                            <li>Managing technical initiatives from concept to delivery, and coordinating technical teams and specialists.</li>
+                        </ul>
+                        <p>Selecting the right technologies, given existing constraints - one of which is often the budget - can be a truly complex task. An accurate assessment and the right setting of priorities are important here.</p>
+                        <p>My strong technical background allows me to look at technology not just from the perspective of its attractive exterior, but also from the inside. Many of the systems I worked on had been in operation for many years. I know from practical experience how to create technical solutions that will last a long time, as well as how to evolve them in the right way.</p>
+                    </div>
+                </details>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-summary">
+                    <h3>AI Strategy, Adoption & Implementation</h3>
+                    <p>Identifying practical use cases where AI can generate real business value, and providing support throughout every stage of AI solution implementation.</p>
+                </div>
+                <details class="service-more">
+                    <summary><span class="when-closed">More</span><span class="when-open">Less</span><span class="sr-only">: AI Strategy, Adoption &amp; Implementation</span></summary>
+                    <div class="service-text">
+                        <ul class="service-points card-points">
+                            <li>Practical assessment of AI use cases, including benefits, costs and risks.</li>
+                            <li>Exploring simpler and cheaper alternatives that can solve the given problem without using AI.</li>
+                            <li>Preparing data for use in AI solutions.</li>
+                            <li>Implementing new AI solutions or optimising existing ones, including training personnel who will work with them.</li>
+                        </ul>
+                        <p>Everyone is talking about AI these days, and everyone is looking for ways to apply it to their own processes. Various AI technologies offer a wide range of capabilities, but they also come with their own risks.</p>
+                        <p>Thanks to my academic background and technical experience, I have a detailed understanding of how AI technologies - including neural networks and LLMs - actually work. I understand their capabilities, as well as their limitations and blind spots, equally well. Therefore, when selecting and implementing AI solutions, I always take a practical, fact-based approach rather than getting carried away by AI-related hype that sometimes promises the impossible.</p>
+                    </div>
+                </details>
+            </div>
+            
         </div>
     </section>
 
     <!-- WORK EXPERIENCE -->
-    <section id="projects" class="contents light">
+    <section id="projects" class="contents dark">
         <h2>Projects</h2>
 
         <div class="content-item project-card">
             <h3>
                 <span class="date">2026</span>
+                <span class="project-title">EURES Portal</span>
             </h3>
             <div class="project-intro">
-                <p class="project-list-label">Projects</p>
                 <ul class="project-list">
-                    <li>Strategic evolution and modernisation of a large-scale information portal supporting job search and labour mobility across the European Union.</li>
+                    <li>Strategic evolution and modernisation of the <a href="https://eures.europa.eu/index_en" target="_blank">EURES Portal</a> - a large-scale information portal supporting job search and labour mobility across the European Union.</li>
                 </ul>
             </div>
             <div class="project-description">
@@ -349,23 +319,23 @@
                     My responsibilities covered business analysis and process optimisation, stakeholder collaboration, requirements management and traceability, product backlog management, user acceptance testing, identifying opportunities for product improvement and modernisation, and analysing the potential for implementing AI technologies.
                 </p>
                 <p>
-                    I work closely with business representatives, subject matter experts, designers, and development teams to define product direction, prioritize initiatives, and ensure successful delivery.
+                    I work closely with business representatives, subject matter experts, designers, and development teams to define product direction, prioritise initiatives, and ensure successful delivery.
                 </p>
             </div>
             <p class="project-list-label achievement-label">Key contributions include</p>
             <div class="career-cards">
-                <div class="career-card" data-metric="120+"><p>Conducted data analysis and developed analytical dashboards for the EURES performance measurement system, covering 18 performance indicators and over 120 metrics.</p></div>
-                <div class="career-card" data-metric="10"><p>Optimised internal processes and standardised requirements management across a team of 10 stakeholders through structured workshops and unified documentation, improving coordination between business and technical teams.</p></div>
-                <div class="career-card" data-metric="30+"><p>Owned cross-functional initiatives involving 4 independent user groups, translating their needs into several features supported by over 30 high-level functional requirements.</p></div>
+                <div class="career-card" data-metric="120+"><div><p class="metric-label">metrics in a single dashboard</p><p>Conducted data analysis and developed analytical dashboards for the EURES performance measurement system, covering 18 performance indicators and over 120 metrics.</p></div></div>
+                <div class="career-card" data-metric="10"><div><p class="metric-label">perspectives, one shared vision</p><p>Optimised internal processes and standardised requirements management across a team of 10 stakeholders through structured workshops and unified documentation, improving coordination between business and technical teams.</p></div></div>
+                <div class="career-card" data-metric="30+"><div><p class="metric-label">high-level requirements</p><p>Owned cross-functional initiatives involving 4 independent user groups, translating their needs into several features supported by over 30 high-level functional requirements.</p></div></div>
             </div>
         </div>
 
         <div class="content-item project-card">
             <h3>
                 <span class="date">2024 - 2026</span>
+                <span class="project-title">Retail Transport and Logistics</span>
             </h3>
             <div class="project-intro">
-                <p class="project-list-label">Projects</p>
                 <ul class="project-list">
                     <li>Transport and logistics management system for a large supermarket chain.</li>
                 </ul>
@@ -386,17 +356,17 @@
             </div>
             <p class="project-list-label achievement-label">Key achievements include</p>
             <div class="career-cards">
-                <div class="career-card" data-metric="2"><p>Led end-to-end delivery of 2 legacy system replacements, managing requirements, solution design, data architecture and implementation while maintaining business continuity. Delivered both solutions within 2-3 months.</p></div>
-                <div class="career-card" data-metric="80%+"><p>Developed reporting solutions that established visibility into 80%+ of operational processes, enabling more effective monitoring and data-driven decision-making.</p></div>
+                <div class="career-card" data-metric="2"><div><p class="metric-label">legacy systems replaced</p><p>Led end-to-end delivery of 2 legacy system replacements, managing requirements, solution design, data architecture and implementation while maintaining business continuity. Delivered both solutions within 2-3 months.</p></div></div>
+                <div class="career-card" data-metric="80%+"><div><p class="metric-label">of processes made visible</p><p>Developed reporting solutions that established visibility into 80%+ of operational processes, enabling more effective monitoring and data-driven decision-making.</p></div></div>
             </div>
         </div>
 
         <div class="content-item project-card">
             <h3>
                 <span class="date">2017 - 2024</span>
+                <span class="project-title">Pension and Social Benefit Systems</span>
             </h3>
             <div class="project-intro">
-                <p class="project-list-label">Projects</p>
                 <ul class="project-list">
                     <li>A centralised system for pension assignment and payment for the Pension Fund of Ukraine.</li>
                     <li>A centralised dispatch and monitoring system for the payment of social benefits from various systems.</li>
@@ -405,7 +375,7 @@
             </div>
             <div class="project-description">
                 <p>
-                    For more than seven years, I worked for a <a href="https://medirent.ua/" target="_blank"> Medirent Information Technology</a>, a company developing large-scale software systems for government and social institutions, contributing to e-government initiatives and platforms for social benefit payments, including pension systems for the <a href="https://www.pfu.gov.ua/" target="_blank">Pension Fund of Ukraine</a>, supporting databases containing records of 10+ million pensioners.
+                    For more than seven years, I worked for <a href="https://medirent.ua/" target="_blank">Medirent Information Technology</a>, a company developing large-scale software systems for government and social institutions, contributing to e-government initiatives and platforms for social benefit payments, including pension systems for the <a href="https://www.pfu.gov.ua/" target="_blank">Pension Fund of Ukraine</a>, supporting databases containing records of 10+ million pensioners.
                 </p>
                 <p>
                     I was involved across the full lifecycle of high-load, mission-critical systems, including ongoing maintenance, production support, and implementation of major system enhancements. My work included building APIs and integration layers for data exchange between government services, internal systems, and banking platforms.
@@ -422,18 +392,18 @@
             </div>
             <p class="project-list-label achievement-label">Key contributions include</p>
             <div class="career-cards">
-                <div class="career-card" data-metric="50%+"><p>Led the migration of a high-load pension system from Oracle APEX to ASP.NET, maintaining 100% functional continuity and improving performance of the most critical processes by over 50%.</p></div>
-                <div class="career-card" data-metric="50-70%"><p>Designing data warehouse solutions that reduced report generation time by 50-70% and improved system stability under peak load.</p></div>
-                <div class="career-card" data-metric="30%+"><p>Building a centralised dispatch and monitoring system for the payment of social benefits that reduced manual operational effort by 30%+.</p></div>
+                <div class="career-card" data-metric="50%+"><div><p class="metric-label">better process performance</p><p>Led the migration of a high-load pension system from Oracle APEX to ASP.NET, maintaining 100% functional continuity and improving performance of the most critical processes by over 50%.</p></div></div>
+                <div class="career-card" data-metric="50-70%"><div><p class="metric-label">faster report generation</p><p>Designing data warehouse solutions that reduced report generation time by 50-70% and improved system stability under peak load.</p></div></div>
+                <div class="career-card" data-metric="30%+"><div><p class="metric-label">less manual effort</p><p>Building a centralised dispatch and monitoring system for the payment of social benefits that reduced manual operational effort by 30%+.</p></div></div>
             </div>
         </div>
 
         <div class="content-item project-card">
             <h3>
                 <span class="date">2011 - 2017</span>
+                <span class="project-title">Call Centre and Telephony Systems</span>
             </h3>
             <div class="project-intro">
-                <p class="project-list-label">Projects</p>
                 <ul class="project-list">
                     <li>IVR solutions for inbound and outbound calls, supporting both internal company extensions and external outsourcing projects, like a telephone voting solution for Eurovision.</li>
                     <li>CRM systems for call centres.</li>
@@ -460,9 +430,131 @@
             </div>
             <p class="project-list-label achievement-label">Key achievements include</p>
             <div class="career-cards">
-                <div class="career-card" data-metric="75%+"><p>Automating internal call-centre processes, reducing manual effort by 75%+.</p></div>
-                <div class="career-card" data-metric="40%+"><p>Designing a unified data solution improving data retrieval performance by 40%+, enabling IVR personalisation and reducing call handling time by ~20%.</p></div>
-                <div class="career-card" data-metric="80%+"><p>Building an outbound calling system based on Asterisk framework, reducing infrastructure and software expansion costs by 80%+.</p></div>
+                <div class="career-card" data-metric="75%+"><div><p class="metric-label">less manual effort</p><p>Automating internal call-centre processes, reducing manual effort by 75%+.</p></div></div>
+                <div class="career-card" data-metric="40%+"><div><p class="metric-label">faster data retrieval</p><p>Designing a unified data solution improving data retrieval performance by 40%+, enabling IVR personalisation and reducing call handling time by ~20%.</p></div></div>
+                <div class="career-card" data-metric="80%+"><div><p class="metric-label">lower costs</p><p>Building an outbound calling system based on Asterisk framework, reducing infrastructure and software expansion costs by 80%+.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AREAS OF EXPERTISE -->
+    <section id="expertise" class="contents light">
+        <h2>Areas of Expertise</h2>
+
+        <div class="expertise-grid">
+            <div class="expertise-item">
+                <h3>Leadership & Cross-Functional Skills</h3>
+                <ul class="card-points">
+                    <li>Strategic planning and roadmap definition</li>
+                    <li>Project planning and delivery management</li>
+                    <li>Stakeholder communication and management</li>
+                    <li>Cross-functional collaboration</li>
+                    <li>Agile and Waterfall methodologies</li>
+                    <li>Prioritisation and backlog management</li>
+                    <li>Team leadership, mentoring, and knowledge sharing</li>
+                    <li>End-to-end delivery ownership</li>
+                    <li>Change management and organisational transformation</li>
+                    <li>Decision-making under uncertainty</li>
+                </ul>
+            </div>
+            <div class="expertise-item">
+                <h3>Business Analysis</h3>
+                <ul class="card-points">
+                    <li>Requirements elicitation, analysis, and management</li>
+                    <li>Business process analysis and optimisation</li>
+                    <li>Workflow and system interaction modelling</li>
+                    <li>Functional specifications, use cases, and feature definitions</li>
+                    <li>Impact analysis and solution evaluation</li>
+                    <li>Workshop facilitation and stakeholder alignment</li>
+                    <li>Requirements traceability across the SDLC</li>
+                    <li>Technical documentation and communication</li>
+                </ul>
+            </div>
+            <div class="expertise-item">
+                <h3>Artificial Intelligence & Machine Learning</h3>
+                <ul class="card-points">
+                    <li>Neural network development and training</li>
+                    <li>AI-assisted software development</li>
+                    <li>Chatbot and AI agent design and implementation</li>
+                    <li>Prompt engineering and optimisation</li>
+                    <li>AI solution evaluation and adoption</li>
+                    <li>AI integration and business process automation</li>
+                </ul>
+            </div>
+            <div class="expertise-item">
+                <h3>Data Architecture & Engineering</h3>
+                <ul class="card-points">
+                    <li>Data architecture and modelling</li>
+                    <li>SQL and NoSQL databases</li>
+                    <li>ETL/ELT design and optimisation</li>
+                    <li>Data pipeline development and orchestration</li>
+                    <li>Data warehousing and data lake solutions</li>
+                    <li>Data integration across systems</li>
+                    <li>Data quality and governance</li>
+                    <li>Query optimisation and performance tuning</li>
+                    <li>Data workflow monitoring and troubleshooting</li>
+                </ul>
+            </div>
+            <div class="expertise-item">
+                <h3>Data Analysis & Data Science</h3>
+                <ul class="card-points">
+                    <li>Data collection, preparation, and validation</li>
+                    <li>Exploratory data analysis and descriptive statistics</li>
+                    <li>Pattern, trend, and anomaly detection</li>
+                    <li>Statistical analysis and hypothesis testing</li>
+                    <li>Forecasting and predictive modelling</li>
+                    <li>KPI definition and performance measurement</li>
+                    <li>Business and operational reporting</li>
+                    <li>Ad-hoc analytical investigations</li>
+                </ul>
+            </div>
+            <div class="expertise-item">
+                <h3>Software Architecture</h3>
+                <ul class="card-points">
+                    <li>System and software architecture design</li>
+                    <li>Technology evaluation and selection</li>
+                    <li>Domain-Driven Design (DDD)</li>
+                    <li>Distributed and microservices architectures</li>
+                    <li>Event-driven and asynchronous systems</li>
+                    <li>API-first and integration architectures</li>
+                    <li>Cloud-native and serverless solutions</li>
+                    <li>Scalability, availability, and fault-tolerance design</li>
+                </ul>
+            </div>
+            <div class="expertise-item">
+                <h3>Software Engineering</h3>
+                <ul class="card-points">
+                    <li>Full software development lifecycle (SDLC)</li>
+                    <li>Object-oriented, functional, and modular design principles</li>
+                    <li>Data structures and algorithms</li>
+                    <li>Debugging, troubleshooting, and root-cause analysis</li>
+                    <li>Performance optimisation and technical debt reduction</li>
+                    <li>Legacy system modernisation</li>
+                    <li>Web application development</li>
+                    <li>API and integration development</li>
+                    <li>Automated testing practices</li>
+                    <li>CI/CD and deployment automation</li>
+                    <li>Production support and issue resolution</li>
+                </ul>
+            </div>
+            <div class="expertise-item">
+                <h3>Technologies & Tools</h3>
+                <ul class="card-points">
+                    <li><b>Cloud technologies:</b> AWS, Azure, Oracle Cloud</li>
+                    <li><b>Programming languages:</b> JavaScript, C#, Java, Python, PHP, Delphi, C++</li>
+                    <li><b>Web technologies:</b> ASP.NET, Oracle APEX, HTML, CSS, Bootstrap, Angular, jQuery</li>
+                    <li><b>APIs:</b> SOAP, REST, RESTful, GraphQL</li>
+                    <li><b>Databases:</b> Oracle, MySQL, MS SQL Server, PostgreSQL, MongoDB, DynamoDB; SQL, PL/SQL</li>
+                    <li><b>Data Processing & Distributed Systems:</b> Apache Kafka, Apache Spark, Databricks, Hadoop, Amazon Kinesis, AWS Glue</li>
+                    <li><b>ETL/ELT & Orchestration:</b> dbt, Oracle Data Integrator (ODI), Apache Airflow</li>
+                    <li><b>Data Warehousing & Storage:</b> Snowflake, Amazon S3, Amazon Athena, Amazon Redshift</li>
+                    <li><b>BI & Reporting Tools:</b> Oracle BI, Power BI, Tableau, Qlik</li>
+                    <li><b>Diagrams/architecture:</b> ER, UML, Flowchart, BPMN diagrams</li>
+                    <li><b>Version control:</b> Git, SVN</li>
+                    <li><b>CI/CD pipelines:</b> Jenkins, GitHub Actions</li>
+                    <li><b>Project management:</b> JIRA, Confluence, Redmine, DevOps</li>
+                    <li><b>Operating systems:</b> Windows, Linux</li>
+                </ul>
             </div>
         </div>
     </section>
@@ -490,55 +582,127 @@
 
     <!-- CONTACTS -->
     <section id="contact" class="contents light">
-        <h2>Contact information</h2>
+        <h2>Contact me</h2>
 
-        <div class="content-item">
-            <p>
-                <a class="external-icon" aria-label="Location">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="currentColor"/>
-                    </svg>
-                    <span class="sr-only">Location</span>
-                </a>
-                <span class="contact-text">Bratislava, Slovakia</span>
-            </p>
-            <p>
-                <a class="external-icon" href="https://www.linkedin.com/in/julia-gasanova-733200255/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.268c-.966 0-1.75-.792-1.75-1.768s.784-1.768 1.75-1.768 1.75.792 1.75 1.768-.784 1.768-1.75 1.768zm13.5 11.268h-3v-5.604c0-1.337-.026-3.059-1.865-3.059-1.867 0-2.153 1.459-2.153 2.967v5.696h-3v-10h2.881v1.367h.041c.401-.761 1.379-1.565 2.838-1.565 3.035 0 3.596 1.997 3.596 4.593v5.605z" fill="currentColor"/>
-                    </svg>
-                    <span class="sr-only">LinkedIn profile</span>
-                </a>
-                <span class="contact-text">Contact me on <a href="https://www.linkedin.com/in/julia-gasanova-733200255/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
-            </p>
-            <p>
-                <a class="external-icon" href="mailto:julia.gasanova.eu@gmail.com" aria-label="Email">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="currentColor"/>
-                    </svg>
-                    <span class="sr-only">Email</span>
-                </a>
-                <span class="contact-text">Email me at <a href="mailto:julia.gasanova.eu@gmail.com">julia.gasanova.eu@gmail.com</a></span>
-            </p>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>Location &amp; availability</h3>
+                <ul class="contact-list">
+                    <li>
+                        <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></span>
+                        <div>
+                            <p class="contact-value">Based in Bratislava, Slovakia</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.75-13h-1.5v6l5.2 3.1.75-1.25-4.45-2.65V7z"/></svg></span>
+                        <div>
+                            <p class="contact-value">Central European Time</p>
+                            <p class="contact-note local-time">UTC+1, UTC+2 in summer</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A8 8 0 0 1 5.07 16zm2.95-8H5.07A8 8 0 0 1 9.4 4.44 15.7 15.7 0 0 0 8.02 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82A13.9 13.9 0 0 1 12 19.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.6 14.6 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38z"/></svg></span>
+                        <div>
+                            <p class="contact-value">Providing services remotely worldwide</p>
+                            <p class="contact-note">Open to partial or full overlap with other time zones</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="contact-card">
+                <h3>Direct contact</h3>
+                <ul class="contact-list">
+                    <li>
+                        <button type="button" class="contact-icon" data-contact="email" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></button>
+                        <div>
+                            <p class="contact-note">Email</p>
+                            <p class="contact-value"><button type="button" class="contact-link" data-contact="email" data-copy aria-label="Send an email"><span class="contact-glyphs" aria-hidden="true" translate="no">&#xF31E;&#xF799;&#xE433;&#xF226;&#xE525;&#xE4E0;&#xE12D;&#xEE94;&#xE956;&#xE9C2;&#xEC8A;&#xE3F9;&#xEE88;&#xEEDD;&#xF8A7;&#xEC9D;&#xE96C;&#xEF09;&#xF752;&#xF3FA;&#xEACE;&#xF67B;&#xF4E2;&#xE08A;&#xEBEA;&#xF2B3;&#xF684;</span></button></p>
+                        </div>
+                    </li>
+                    <li>
+                        <button type="button" class="contact-icon" data-contact="phone" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button>
+                        <div>
+                            <p class="contact-note">Phone</p>
+                            <p class="contact-value"><button type="button" class="contact-link" data-contact="phone" data-copy aria-label="Call me"><span class="contact-glyphs" aria-hidden="true" translate="no">&#xF52F;&#xE5CC;&#xE362;&#xE1B8;&#xF3A9;&#xF530;&#xEAB0;&#xED2B;&#xF1E7;&#xF8CE;&#xF829;&#xE0D0;&#xF246;&#xEEF6;&#xEE42;&#xF6CD;&#xEE40;</span></button></p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="contact-card">
+                <h3>On social media</h3>
+                <ul class="contact-list">
+                    <li>
+                        <a class="contact-icon" href="https://www.linkedin.com/in/julia-gasanova-733200255/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.268c-.966 0-1.75-.792-1.75-1.768s.784-1.768 1.75-1.768 1.75.792 1.75 1.768-.784 1.768-1.75 1.768zm13.5 11.268h-3v-5.604c0-1.337-.026-3.059-1.865-3.059-1.867 0-2.153 1.459-2.153 2.967v5.696h-3v-10h2.881v1.367h.041c.401-.761 1.379-1.565 2.838-1.565 3.035 0 3.596 1.997 3.596 4.593v5.605z"/></svg></a>
+                        <div>
+                            <p class="contact-note">LinkedIn</p>
+                            <p class="contact-value"><a href="https://www.linkedin.com/in/julia-gasanova-733200255/" target="_blank" rel="noopener noreferrer">Julia Gasanova</a></p>
+                        </div>
+                    </li>
+                    <li>
+                        <button type="button" class="contact-icon" data-contact="telegram" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+                        <div>
+                            <p class="contact-note">Telegram</p>
+                            <p class="contact-value"><button type="button" class="contact-link" data-contact="telegram" data-copy aria-label="Message me on Telegram"><span class="contact-glyphs" aria-hidden="true" translate="no">&#xE69D;&#xE91F;&#xECFB;&#xE6B0;&#xE69F;&#xEF56;&#xE346;&#xF8D9;&#xF7D7;&#xF446;&#xE0DA;&#xEAB7;&#xF563;&#xF866;&#xF0CC;&#xF60A;&#xEE5A;</span></button></p>
+                        </div>
+                    </li>
+                    <!-- X: copy the LinkedIn list item above -->
+                </ul>
+            </div>
         </div>
     </section>
 
     <footer class="main-footer">
         <div>
-            <p class="legal-info">Operating under a trade license within the European Economic Area (EEA).</p>
+            <div class="legal-details" data-nosnippet>
+                <!-- Drawn by fonts/footer-glyphs.woff2; see "Business details" in contact.js -->
+                <div class="legal-glyphs" aria-hidden="true" translate="no">
+                    <p>&#xEC05;&#xE9C4;&#xEF7F;&#xF1E6;&#xE494;&#xE051; &#xF1CF;&#xF364;&#xE8C9;&#xEB30;&#xF30E;&#xE4D7;&#xEA2B;&#xEA5A; &#xF553; &#xEB58;&#xF8B6;&#xE94E;&#xF20C;&#xF3F6; &#xE0B0;&#xF523; &#xF8E1;&#xEB3B;&#xF029;&#xF780;&#xF0DA;&#xE3B1;&#xEE8F;&#xE575;&#xF0AB; &#xE4F8;&#xEDE5;&#xE448;&#xE1EE;&#xE309;&#xE72B;&#xF820;&#xF013;&nbsp;&#xE020;&#xEDF5;&#xE581;&#xF09E; &#xEB51;&#xEFB4;&#xE0C6;&nbsp;&#xF7BD;&#xF0E4; &#xE1C4;&#xF028;&#xE2C4;&#xF790;&#xF6E7;&#xE276; &#xF56C;&#xE52E;&#xEA11;&#xEF5E;&#xE290;&#xEED0;&#xE39D;&#xE9D3;</p>
+                    <p>&#xF55E;&#xE3E0;&#xED53;&#xE0A1;&#xF133;&#xF218;&#xF476; &#xF125;&#xF222; &#xE82B;&#xF5FD;&#xF70F;&#xF437;&#xF710;&#xE626; &#xE4DA;&#xE523;&nbsp;&#xE9C2;&#xE054;&#xEC1D;&nbsp;&#xF646;&#xEB26;&#xE12B; &#xE061; &#xF53B;&#xEE18;&#xE383; &#xF861;&#xE55F; &#xEE89;&#xE978;&#xE4FE; &#xEA71;&#xE66D;&#xE975;&#xF889;&#xF333; &#xF1D1;&#xEFCA;&#xEB0B;&#xEE7E;&#xE79B;&#xE014;&#xF2B4;&#xED31;&#xF4FE;&#xEFC3;&#xEEE0;&#xE94B;</p>
+                    <p>&#xE526;&#xE686;&#xE636;&#xE3E8;&#xE994; &#xF71E;&#xF4A1;&#xEA6F;&#xF1E2;&#xE5EA;&#xE230;&#xECD2;&#xEBF4; &#xEAE9;&#xF564; &#xF31F;&#xEA59;&#xF31C; &#xE887;&#xF1D6;&#xED4A;&#xE9F5;&#xE2E0;&#xF102;&#xEB35;&#xF01F; &#xF09C;&#xEA33;&#xED07;&#xF5A0;&#xE30B;&#xE08A; &#xF55F;&#xF6DC;&#xEF87;&#xE585;&#xF162;&#xF232; &#xE137;&#xF1D3;&#xEE91;&nbsp;&#xF180;&#xF857;&#xEBE5;&#xE758;&#xF8E4;&#xED0B;&#xE871;&#xECAB;&#xF554;</p>
+                </div>
+                <noscript><p class="sr-only">Business registration details are available on request by email.</p></noscript>
+            </div>
         </div>
         <div>
             <p><a href="privacy.html" class="privacy-link" onclick="window.open(this.href, 'privacyPopup', 'width=600,height=400,scrollbars=yes,resizable=yes'); return false;">Privacy Policy</a></p>
         </div>
     </footer>
 
-    <a class="floating-email-btn" href="mailto:julia.gasanova.eu@gmail.com" aria-label="Email Julia">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-        </svg>
-    </a>
+    <!-- Chat button with the ways to get in touch; opened by script.js section 7 -->
+    <div class="chat">
+        <div id="chat-menu" class="chat-menu" role="group" aria-label="Contact options" hidden>
+            <p class="chat-title">How would you like to get in touch?</p>
+            <button type="button" class="chat-option" data-contact="email" aria-label="Send an email">
+                <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
+                <span class="chat-option-text">
+                    <span class="chat-option-name">Email</span>
+                    <span class="contact-glyphs" aria-hidden="true" translate="no">&#xF31E;&#xF799;&#xE433;&#xF226;&#xE525;&#xE4E0;&#xE12D;&#xEE94;&#xE956;&#xE9C2;&#xEC8A;&#xE3F9;&#xEE88;&#xEEDD;&#xF8A7;&#xEC9D;&#xE96C;&#xEF09;&#xF752;&#xF3FA;&#xEACE;&#xF67B;&#xF4E2;&#xE08A;&#xEBEA;&#xF2B3;&#xF684;</span>
+                </span>
+            </button>
+            <button type="button" class="chat-option" data-contact="phone" aria-label="Call me">
+                <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>
+                <span class="chat-option-text">
+                    <span class="chat-option-name">Phone</span>
+                    <span class="contact-glyphs" aria-hidden="true" translate="no">&#xF52F;&#xE5CC;&#xE362;&#xE1B8;&#xF3A9;&#xF530;&#xEAB0;&#xED2B;&#xF1E7;&#xF8CE;&#xF829;&#xE0D0;&#xF246;&#xEEF6;&#xEE42;&#xF6CD;&#xEE40;</span>
+                </span>
+            </button>
+            <button type="button" class="chat-option" data-contact="telegram" aria-label="Message me on Telegram">
+                <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></span>
+                <span class="chat-option-text">
+                    <span class="chat-option-name">Telegram</span>
+                    <span class="contact-glyphs" aria-hidden="true" translate="no">&#xE69D;&#xE91F;&#xECFB;&#xE6B0;&#xE69F;&#xEF56;&#xE346;&#xF8D9;&#xF7D7;&#xF446;&#xE0DA;&#xEAB7;&#xF563;&#xF866;&#xF0CC;&#xF60A;&#xEE5A;</span>
+                </span>
+            </button>
+        </div>
+        <button type="button" class="chat-button" aria-expanded="false" aria-controls="chat-menu" aria-label="Contact options">
+            <svg class="chat-icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg>
+            <svg class="chat-icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+    </div>
 
-	<script src="scripts/script.js"></script>
+	<script src="scripts/contact.js?v=20261226-13"></script>
+	<script src="scripts/script.js?v=20261227-2"></script>
 
 </body>
 </html>

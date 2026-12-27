@@ -1,5 +1,5 @@
 /* ==========================================================================
-   scripts/script.js  (shared by index.html and sk/index.html)
+   scripts/script.js  (shared by index.html and pricing.html, in both languages)
 
    1. Shared helpers and settings
    2. Language: page fade, automatic redirect + language selector
@@ -7,10 +7,11 @@
       keeping the scroll position when the language changes
    4. Navigation: smooth jumps, active link, mobile menu
    5. Motion: headline + scroll reveal, layer effects, hero effects, timeline,
-      metric count-up, card tilt
+      metric count-up, equal service cards, card tilt
    6. Image protection
-   7. Email prompt
-   8. Start-up
+   7. Chat button
+   8. Local time in the contact section
+   9. Start-up
 
    The site works without this file. Everything in sections 3-5 is progressive
    enhancement: it only adds classes / CSS variables that the stylesheet uses.
@@ -31,7 +32,6 @@
 
     const LANG_KEY = 'preferredLanguage';
     const POSITION_KEY = 'languageSwitchPosition';
-    const EMAIL = 'julia.gasanova.eu@gmail.com';
 
     // Must match the breakpoints in style.css and the <noscript> blocks
     const COMPACT_NAV_QUERY = '(max-width: 1000px)';
@@ -45,6 +45,10 @@
     const parallaxMedia = window.matchMedia(PARALLAX_QUERY);
 
     const isSlovakPage = window.location.pathname.includes('/sk/');
+
+    // File name of this page; the other language's version has the same name.
+    // Pages other than index.html set it as <html data-page="...">.
+    const PAGE_FILE = document.documentElement.dataset.page || 'index.html';
 
     // Weak or battery-saving devices skip the one effect that repaints large areas
     const connection = navigator.connection || {};
@@ -176,7 +180,7 @@
         }
 
         if (wanted !== current) {
-            window.location.replace((wanted === 'sk' ? 'sk/index.html' : '../index.html') + window.location.hash);
+            window.location.replace((wanted === 'sk' ? 'sk/' : '../') + PAGE_FILE + window.location.hash);
         }
     }
 
@@ -187,22 +191,12 @@
                 storage.set(LANG_KEY, chosen);
 
                 if (chosen === 'sk' && !isSlovakPage) {
-                    openLanguagePage('sk/index.html');
+                    openLanguagePage('sk/' + PAGE_FILE);
                 } else if (chosen === 'en' && isSlovakPage) {
-                    openLanguagePage('../index.html');
+                    openLanguagePage('../' + PAGE_FILE);
                 }
             });
         });
-    }
-
-    function getCurrentLanguage() {
-        const select = document.getElementById('language-select') || document.getElementById('language-select-mobile');
-        if (select && (select.value === 'en' || select.value === 'sk')) return select.value;
-
-        const saved = storage.get(LANG_KEY);
-        if (saved === 'sk' || saved === 'en') return saved;
-
-        return isSlovakPage ? 'sk' : 'en';
     }
 
 
@@ -283,14 +277,14 @@
     // ... and scroll back to the same spot on the other language's page
     function restorePosition() {
         const raw = sessionData.get(POSITION_KEY);
-        if (!raw) return;
+        if (!raw) return false;
         sessionData.remove(POSITION_KEY);
 
         let saved;
-        try { saved = JSON.parse(raw); } catch (e) { return; }
+        try { saved = JSON.parse(raw); } catch (e) { return false; }
 
         const index = layers.findIndex(layer => layer.id === saved.id);
-        if (index < 0 || !(Date.now() - saved.time < 15000)) return;
+        if (index < 0 || !(Date.now() - saved.time < 15000)) return false;
 
         let restoredTop = null;
 
@@ -306,6 +300,30 @@
         window.addEventListener('load', () => {
             measureLayers();
             if (Math.abs(window.scrollY - restoredTop) < 3) apply();
+        });
+        return true;
+    }
+
+    // Opened with a #section address (e.g. from the pricing page): start there
+    // directly, without scrolling through the page
+    function openAtHash() {
+        const index = layers.findIndex(layer => '#' + layer.id === window.location.hash);
+        if (index < 1) return;
+
+        let openedAt = null;
+
+        function apply() {
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            openedAt = clamp(Math.round(layerTops[index]), 0, maxScroll);
+            window.scrollTo({ top: openedAt, behavior: 'instant' });
+        }
+
+        apply();
+
+        // Images and fonts can still change the page height; correct once, unless the visitor already moved
+        window.addEventListener('load', () => {
+            measureLayers();
+            if (Math.abs(window.scrollY - openedAt) < 3) apply();
         });
     }
 
@@ -323,7 +341,7 @@
         measureLayers();
         updateStackMode();
         listen(stackMedia, updateStackMode);
-        restorePosition();
+        if (!restorePosition()) openAtHash();
 
         window.addEventListener('resize', scheduleMeasure);
         window.addEventListener('load', scheduleMeasure);
@@ -737,19 +755,55 @@
         });
     }
 
-    // --- Service and career cards: 3D tilt that follows the pointer ---
+    // --- Service cards: the same height for all, whichever description is open ---
+
+    function initServiceCards() {
+        const grid = document.querySelector('.services-grid');
+        const summaries = grid ? Array.from(grid.querySelectorAll('.service-summary')) : [];
+        if (!summaries.length) return;
+
+        let lastWidth = 0;
+
+        function equalise() {
+            grid.style.setProperty('--service-height', '0px');
+            const tallest = Math.max(...summaries.map(summary => summary.offsetHeight));
+            grid.style.setProperty('--service-height', tallest + 'px');
+        }
+
+        // An open card lies flat (see .is-open in style.css)
+        grid.querySelectorAll('.service-more').forEach(more => {
+            more.addEventListener('toggle', () => {
+                more.closest('.service-item').classList.toggle('is-open', more.open);
+            });
+        });
+
+        grid.classList.add('is-equal');
+        equalise();
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth === lastWidth) return;
+            lastWidth = window.innerWidth;
+            equalise();
+        });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalise);
+    }
+
+    // --- Cards: 3D tilt and a warm light that follow the pointer ---
 
     function initCardTilt() {
         if (prefersReducedMotion || !canHover) return;
 
-        document.querySelectorAll('.career-card, .service-item').forEach(card => {
-            const maxTilt = card.classList.contains('service-item') ? 3.5 : 7;
+        document.querySelectorAll('.service-item, .expertise-item, .career-card').forEach(card => {
+            // The large expertise cards tilt less, so their edges move about as far as the others'
+            const maxTilt = card.classList.contains('expertise-item') ? 5 : 9;
 
             card.addEventListener('pointermove', event => {
                 const rect = card.getBoundingClientRect();
                 const x = (event.clientX - rect.left) / rect.width - 0.5;
                 const y = (event.clientY - rect.top) / rect.height - 0.5;
 
+                card.style.setProperty('--glow-x', (event.clientX - rect.left).toFixed(0) + 'px');
+                card.style.setProperty('--glow-y', (event.clientY - rect.top).toFixed(0) + 'px');
                 card.style.setProperty('--tilt-x', (-y * maxTilt).toFixed(2) + 'deg');
                 card.style.setProperty('--tilt-y', (x * maxTilt).toFixed(2) + 'deg');
             });
@@ -801,71 +855,177 @@
 
 
     /* ======================================================================
-       7. EMAIL PROMPT
-       A small bubble next to the floating email button, shown periodically.
+       7. CHAT BUTTON
+       Opens a small menu with the ways to get in touch (the links themselves
+       are handled by contact.js). A short message next to the button points to
+       it: first after 15 seconds, then every 2 minutes, also across pages.
+       Once the visitor closes it or uses any contact detail, it stays away for
+       the rest of the visit.
        ====================================================================== */
 
-    function initEmailPrompt() {
-        const FIRST_DELAY_MS = 10 * 1000;
-        const INTERVAL_MS = 120 * 1000;
-        const VISIBLE_MS = 12 * 1000;
+    function initChat() {
+        const chat = document.querySelector('.chat');
+        if (!chat) return;
 
-        function messageHtml(language) {
-            if (language === 'sk') {
-                return 'Máte otázky alebo podnety? <a href="mailto:' + EMAIL + '">Neváhajte ma kontaktovať</a>.';
-            }
-            return 'Any questions or insights to share? <a href="mailto:' + EMAIL + '">Feel free to reach out</a>.';
+        const PROMPT_KEY = 'chatPromptDone';
+        const PROMPT_LAST_KEY = 'chatPromptLast';     // when it was last shown, shared by the pages
+        const PROMPT_DELAY_MS = 15 * 1000;
+        const PROMPT_INTERVAL_MS = 120 * 1000;
+        const PROMPT_VISIBLE_MS = 20 * 1000;
+
+        const button = chat.querySelector('.chat-button');
+        const menu = chat.querySelector('.chat-menu');
+        let prompt = null;
+        let hideTimeout;
+        let nextTimeout;
+
+        function hidePrompt() {
+            window.clearTimeout(hideTimeout);
+            if (prompt) prompt.remove();
+            prompt = null;
         }
 
-        function hidePopup(popup) {
-            popup.classList.remove('visible');
-            window.clearTimeout(popup.dismissTimeout);
+        // Not again during this visit
+        function silencePrompt() {
+            sessionData.set(PROMPT_KEY, '1');
+            window.clearTimeout(nextTimeout);
+            hidePrompt();
         }
 
-        function getPopup() {
-            let popup = document.querySelector('.email-popup');
-            if (popup) return popup;
-
-            popup = document.createElement('div');
-            popup.className = 'email-popup';
-            popup.setAttribute('role', 'dialog');
-            popup.setAttribute('aria-live', 'polite');
-            popup.setAttribute('aria-label', 'Email prompt');
-
-            const closeButton = document.createElement('button');
-            closeButton.className = 'email-popup-close';
-            closeButton.type = 'button';
-            closeButton.setAttribute('aria-label', 'Close email prompt');
-            closeButton.textContent = '×';
-            closeButton.addEventListener('click', () => hidePopup(popup));
-
-            const text = document.createElement('span');
-            text.className = 'email-popup-text';
-
-            popup.appendChild(closeButton);
-            popup.appendChild(text);
-            document.body.appendChild(popup);
-            return popup;
+        function setOpen(open) {
+            menu.hidden = !open;
+            chat.classList.toggle('is-open', open);
+            button.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (open) hidePrompt();
         }
 
-        function showPopup() {
-            const popup = getPopup();
-            popup.querySelector('.email-popup-text').innerHTML = messageHtml(getCurrentLanguage());
-            popup.classList.add('visible');
+        button.addEventListener('click', () => setOpen(menu.hidden));
 
-            window.clearTimeout(popup.dismissTimeout);
-            popup.dismissTimeout = window.setTimeout(() => hidePopup(popup), VISIBLE_MS);
+        // After choosing a way to get in touch the menu has done its job
+        menu.addEventListener('click', event => {
+            if (event.target.closest('.chat-option')) window.setTimeout(() => setOpen(false), 0);
+        });
+
+        document.addEventListener('click', event => {
+            // Any contact link or copy icon, in this menu or in the contact section
+            const used = event.composedPath().some(node => node.matches &&
+                node.matches('[data-contact], .contact-card a, .contact-card button'));
+            if (used) silencePrompt();
+
+            if (!menu.hidden && !event.composedPath().includes(chat)) setOpen(false);
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key !== 'Escape' || menu.hidden) return;
+            setOpen(false);
+            button.focus();
+        });
+
+        function showPrompt() {
+            // Closed or used on another page (this one can be restored by the back button)
+            if (sessionData.get(PROMPT_KEY)) return;
+
+            sessionData.set(PROMPT_LAST_KEY, String(Date.now()));
+            nextTimeout = window.setTimeout(showPrompt, PROMPT_INTERVAL_MS);
+            if (!menu.hidden) return;
+
+            hidePrompt();
+            prompt = document.createElement('div');
+            prompt.className = 'chat-prompt';
+
+            const text = document.createElement('button');
+            text.type = 'button';
+            text.className = 'chat-prompt-text';
+            text.textContent = isSlovakPage
+                ? 'Máte otázky? Neváhajte ma kontaktovať.'
+                : 'Any questions? Feel free to reach out.';
+            text.addEventListener('click', () => {
+                setOpen(true);
+                menu.querySelector('.chat-option').focus();
+            });
+
+            const close = document.createElement('button');
+            close.type = 'button';
+            close.className = 'chat-prompt-close';
+            close.setAttribute('aria-label', isSlovakPage ? 'Zavrieť' : 'Close');
+            close.textContent = '×';
+            close.addEventListener('click', silencePrompt);
+
+            prompt.append(text, close);
+            chat.prepend(prompt);
+            hideTimeout = window.setTimeout(hidePrompt, PROMPT_VISIBLE_MS);
         }
 
-        window.setTimeout(() => {
-            showPopup();
-            window.setInterval(showPopup, INTERVAL_MS);
-        }, FIRST_DELAY_MS);
+        if (!sessionData.get(PROMPT_KEY)) {
+            // On a new page, keep the 2 minutes since it was last shown
+            const last = Number(sessionData.get(PROMPT_LAST_KEY)) || 0;
+            const wait = Math.max(PROMPT_DELAY_MS, last + PROMPT_INTERVAL_MS - Date.now());
+            nextTimeout = window.setTimeout(showPrompt, wait);
+        }
     }
 
 
     /* ======================================================================
-       8. START-UP
+       8. LOCAL TIME IN THE CONTACT SECTION
+       Shows the current time in Bratislava and how it compares with the
+       visitor's own clock. Without JS the static UTC offset stays in place.
+       ====================================================================== */
+
+    function initLocalTime() {
+        const target = document.querySelector('.local-time');
+        if (!target) return;
+
+        const TIME_ZONE = 'Europe/Bratislava';
+
+        // Minutes east of UTC, on the clock of the given zone
+        function getOffset(date, timeZone) {
+            const parts = {};
+            new Intl.DateTimeFormat('en-US', {
+                timeZone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric',
+                hour: 'numeric', minute: 'numeric'
+            }).formatToParts(date).forEach(part => { parts[part.type] = Number(part.value); });
+            const wallClock = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute);
+            return Math.round((wallClock - date.getTime()) / 60000 / 15) * 15;
+        }
+
+        function describeDifference(minutes) {
+            if (minutes === 0) return '';
+
+            const total = Math.abs(minutes);
+            const duration = [
+                total >= 60 ? Math.floor(total / 60) + '\u00a0h' : '',
+                total % 60 ? total % 60 + '\u00a0min' : ''
+            ].filter(Boolean).join(' ');
+
+            if (isSlovakPage) return 'o ' + duration + (minutes > 0 ? ' viac ako u vás' : ' menej ako u vás');
+            return duration + (minutes > 0 ? ' ahead of you' : ' behind you');
+        }
+
+        function update() {
+            const now = new Date();
+            const offset = getOffset(now, TIME_ZONE);
+            const time = new Intl.DateTimeFormat('en-GB', {
+                timeZone: TIME_ZONE, hour: '2-digit', minute: '2-digit'
+            }).format(now);
+
+            target.textContent = [
+                (isSlovakPage ? 'Aktuálny čas ' : 'Now ') + time,
+                'UTC+' + offset / 60,
+                describeDifference(offset + now.getTimezoneOffset())
+            ].filter(Boolean).join(' · ');
+        }
+
+        try {
+            update();
+            window.setInterval(update, 20 * 1000);
+        } catch (e) {
+            // Very old browser without time zone support: keep the static text
+        }
+    }
+
+
+    /* ======================================================================
+       9. START-UP
        ====================================================================== */
 
     // Redirect as early as possible, before anything is set up
@@ -882,9 +1042,11 @@
         initHeroEffects();
         initTimeline();
         initMetricCountUp();
+        initServiceCards();
         initCardTilt();
         initImageProtection();
-        initEmailPrompt();
+        initChat();
+        initLocalTime();
 
         window.addEventListener('scroll', requestFrame, { passive: true });
         window.addEventListener('resize', requestFrame);

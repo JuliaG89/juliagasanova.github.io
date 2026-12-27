@@ -15,26 +15,31 @@
     <meta property="og:title" content="Julia Gasanova | Prepájam biznis, dáta a technológie s cieľom vytvárať digitálne produkty, ktoré fungujú">
     <meta property="og:description" content="Premieňam obchodné potreby na spoľahlivé riešenia s reálnym prínosom. Business analýza - optimalizácia a automatizácia procesov - vývoj produktov - dátová stratégia, dátové inžinierstvo a analytika - návrh riešení - technologické vedenie a riadenie dodávky.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://juliagasanova.eu/sk/">
+    <meta property="og:image" content="https://juliagasanova.eu/img/preview-sk.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Julia Gasanova, IT konzultantka">
     <meta property="og:site_name" content="Osobná webová stránka Júlie Gasanovej">
     
     <!-- Twitter Card Tags -->
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://juliagasanova.eu/img/preview-sk.jpg">
     <meta name="twitter:title" content="Julia Gasanova | Prepájam biznis, dáta a technológie s cieľom vytvárať digitálne produkty, ktoré fungujú">
     <meta name="twitter:description" content="Premieňam obchodné potreby na spoľahlivé riešenia s reálnym prínosom. Business analýza - optimalizácia a automatizácia procesov - vývoj produktov - dátová stratégia, dátové inžinierstvo a analytika - návrh riešení - technologické vedenie a riadenie dodávky."> 
     
-    <!-- Fonts: linked here (not @import in the CSS) so the browser can load them in parallel -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Unbounded (headings) and Golos Text (body text) are the site's typefaces; Inter
-         loads in the same request purely as a fallback if either fails - and since
-         Inter is so common elsewhere on the web, many visitors already have it
-         cached, so it appears almost instantly when it's needed. -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Golos+Text:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="../styles/style.css">
+    <!-- Fonts are hosted on this site (declared in style.css) and loaded early -->
+    <link rel="preload" href="../fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/golos-text-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/unbounded-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../img/main_img.webp" as="image" type="image/webp">
+    <link rel="stylesheet" href="../styles/style.css?v=20261227-4">
     <noscript>
         <style>
-            /* Without JavaScript: static navigation and no (non-working) language selector */
-            .language-selector {
+            /* Without JavaScript: static navigation and no (non-working) language selector or chat button */
+            .language-selector,
+            .chat {
                 display: none !important;
             }
 
@@ -122,7 +127,7 @@
         </button>
         <!-- logo: desktop left, mobile centered (styles.css section 05) -->
         <a href="#general" class="nav-logo-link">
-            <img src="../img/logo.png" class="nav-logo" alt="Logo Julia Gasanova" width="67" height="40" loading="eager" decoding="async">
+            <img src="../img/logo.webp" class="nav-logo" alt="Logo Julia Gasanova" width="67" height="40" loading="eager" decoding="async">
         </a>
         <!-- mobile-only language selector (top right on mobile) -->
         <div class="language-selector mobile-only">
@@ -136,10 +141,11 @@
         <div class="nav-links">
             <a class="nav-link" href="#general">O mne</a>
             <a class="nav-link" href="#services">Služby</a>
-            <a class="nav-link" href="#expertise">Oblasti odbornosti</a>
             <a class="nav-link" href="#projects">Projekty</a>
+            <a class="nav-link" href="#expertise">Oblasti odbornosti</a>
             <a class="nav-link" href="#academbg">Akademické vzdelanie</a>
-            <a class="nav-link" href="#contact">Kontaktné informácie</a>
+            <a class="nav-link" href="pricing.html">Cenník</a>
+            <a class="nav-link nav-contact" href="#contact">Kontaktujte ma</a>
             <noscript><a class="nav-link" href="../index.html" hreflang="en">EN</a></noscript>
         </div>
         <!-- language selector (right side on desktop) -->
@@ -153,26 +159,35 @@
     </nav>
 
     <!-- HERO -->
-    <header id="general" class="hero">
+    <header id="general" class="hero hero-landing">
         <div class="hero-content">
-            <h1>Julia Gasanova</h1>
+            <div class="hero-text">
+                <h1><span class="hero-name">Julia Gasanova</span> <span class="hero-headline">Prepájam biznis, dáta a technológie s cieľom vytvárať digitálne produkty, ktoré fungujú</span></h1>
+            </div>
             <div class="profile-img hero-portrait">
                 <figure>
-                    <img src="../img/portrait.png" alt="Julia Gasanova | Prepájanie biznisu, dát a technológií" class="portrait-img">
+                    <img src="../img/portrait.webp" width="732" height="985" fetchpriority="high" alt="Julia Gasanova | Prepájanie biznisu, dát a technológií" class="portrait-img">
                 </figure>
             </div>
-            <p>
-                Ako IT konzultantka pomáham organizáciám premieňať nápady a obchodné potreby na praktické digitálne produkty, ktoré fungujú. Mojou hlavnou oblasťou zamerania je dnes business analýza, produktový manažment a vývoj produktov, dátová stratégia, technologická stratégia a návrh riešení na vysokej úrovni.
-            </p>
-            <p>
-                Moje skúsenosti sú založené na viac ako 15 rokoch práce na vývoji digitálnych produktov, v rámci ktorých kombinujem analytické a produktové myslenie, odborné znalosti v oblasti dát, softvérové inžinierstvo a technologické vedenie naprieč celým životným cyklom digitálnych riešení - od pochopenia obchodných potrieb a návrhu riešení až po implementáciu a ich dlhodobé zlepšovanie. Dodávala som riešenia v podmienkach krátkych termínov, technických obmedzení a obmedzených rozpočtov. Táto skúsenosť ma naučila vidieť širší kontext, hľadať praktické riešenia a sústrediť sa na to, čo je skutočne dôležité.
-            </p>
-            <p>
-                Moje skúsenosti zahŕňajú optimalizáciu procesov, automatizáciu, modernizáciu starších systémov, dátové a integračné riešenia, digitálnu transformáciu a riešenia využívajúce umelú inteligenciu.
-            </p>
-            <p>
-                Počas celej svojej kariéry som sa zameriavala na riešenie reálnych problémov prostredníctvom spolupráce s ľuďmi a neustáleho rozvíjania nápadov.
-            </p>
+            <div class="hero-intro">
+                <p>
+                    Ako IT konzultantka pomáham organizáciám premieňať nápady a obchodné potreby na praktické digitálne produkty, ktoré fungujú. Mojou hlavnou oblasťou zamerania je dnes business analýza, produktový manažment a vývoj produktov, dátová stratégia, technologická stratégia a návrh riešení na vysokej úrovni.
+                </p>
+                <p>
+                    Moje skúsenosti sú založené na viac ako 15 rokoch práce na vývoji digitálnych produktov, v rámci ktorých kombinujem analytické a produktové myslenie, odborné znalosti v oblasti dát, softvérové inžinierstvo a technologické vedenie naprieč celým životným cyklom digitálnych riešení - od pochopenia obchodných potrieb a návrhu riešení až po implementáciu a ich dlhodobé zlepšovanie. Realizovala som projekty v podmienkach krátkych termínov, technických obmedzení a obmedzených rozpočtov. Táto skúsenosť ma naučila vidieť širší kontext, hľadať praktické riešenia a sústrediť sa na to, čo je skutočne dôležité.
+                </p>
+                <p>
+                    Moje skúsenosti zahŕňajú optimalizáciu procesov, automatizáciu, modernizáciu starších systémov, dátové a integračné riešenia, digitálnu transformáciu a riešenia využívajúce umelú inteligenciu.
+                </p>
+                <p>
+                    Počas celej svojej kariéry som sa zameriavala na riešenie reálnych problémov prostredníctvom spolupráce s ľuďmi a neustáleho rozvíjania nápadov.
+                </p>
+            </div>
+            <div class="hero-actions">
+                <a class="pricing-button" href="#contact">Mám záujem o spoluprácu</a>
+                <a class="hero-secondary" href="#services">Pozrieť služby</a>
+                <a class="hero-secondary" href="#projects">Pozrieť projekty</a>
+            </div>
         </div>
     </header>
 
@@ -182,163 +197,119 @@
         
         <div class="services-grid">
             <div class="service-item">
-                <h3>Business analýza</h3>
-                <p>Porozumenie obchodným potrebám, identifikácia problémov a príležitostí na zlepšenie a ich premena na jasne definované požiadavky na digitálne riešenia. Analýza a modelovanie obchodných procesov, identifikácia a overovanie požiadaviek a zosúlaďovanie priorít a cieľov zainteresovaných strán s cieľom zabezpečiť, aby riešenia skutočne riešili podstatu problému.</p>
+                <div class="service-summary">
+                    <h3>Biznis analýza</h3>
+                    <p>Identifikácia skutočných potrieb a problémových miest podniku a ich premietnutie do praktických návrhov na optimalizáciu a jasných požiadaviek na digitálne produkty a služby.</p>
+                </div>
+                <details class="service-more">
+                    <summary><span class="when-closed">Viac</span><span class="when-open">Menej</span><span class="sr-only">: Biznis analýza</span></summary>
+                    <div class="service-text">
+                        <ul class="service-points card-points">
+                            <li>Aktívna spolupráca so zainteresovanými stranami a vrcholovým vedením.</li>
+                            <li>Analýza a modelovanie podnikových procesov s cieľom odhaliť úzke miesta, nedostatky a príležitosti na zlepšenie.</li>
+                            <li>Zber, dokumentovanie a overovanie požiadaviek vrátane prípravy funkčných špecifikácií.</li>
+                            <li>Testovanie a vyhodnocovanie s cieľom overiť, že výsledok rieši správne problémy.</li>
+                        </ul>
+                        <p>Dôkladná biznis analýza je jednou z najdôležitejších úloh pri každej iniciatíve zameranej na automatizáciu alebo vývoj digitálnych produktov. Kľúčom k úspechu je presne pochopiť, aký problém sa rieši, pre koho a ako správne vyhodnotiť výsledok. Od práce vykonanej v tejto fáze výrazne závisí aj následná technická realizácia.</p>
+                        <p>Mám bohaté skúsenosti s hĺbkovou analýzou koreňových príčin, s odhaľovaním skutočných príčin problémov a so stanovovaním správnych cieľov. Každá digitálna iniciatíva sa začína správnymi otázkami. Viem, na čo sa pýtať, koho sa pýtať a ako odpovede pretaviť do jasného súboru požiadaviek.</p>
+                    </div>
+                </details>
             </div>
-            
+
             <div class="service-item">
-                <h3>Vývoj a riadenie produktov</h3>
-                <p>Posudzovanie produktových nápadov z hľadiska obchodných cieľov, ziskovosti, potrebných zdrojov a realizovateľnosti. Overovanie predpokladov, hľadanie alternatív a výber praktických riešení s ohľadom na reálne obmedzenia. Tvorba produktovej stratégie a plánov rozvoja, prispôsobovanie sa meniacim potrebám, správa a prioritizácia produktového backlogu, usmerňovanie vývoja a vyhodnocovanie výsledkov s cieľom identifikovať ďalšie možnosti zlepšenia.</p>
+                <div class="service-summary">
+                    <h3>Vývoj a riadenie produktov</h3>
+                    <p>Tvorba produktovej stratégie a plánu implementácie krok za krokom, s podporou v každej fáze a pružným prispôsobovaním sa zmenám v priebehu realizácie.</p>
+                </div>
+                <details class="service-more">
+                    <summary><span class="when-closed">Viac</span><span class="when-open">Menej</span><span class="sr-only">: Vývoj a riadenie produktov</span></summary>
+                    <div class="service-text">
+                        <ul class="service-points card-points">
+                            <li>Posudzovanie produktových nápadov a príležitostí z hľadiska obchodnej hodnoty, očakávaných prínosov, nákladov, potrebného úsilia a technickej realizovateľnosti.</li>
+                            <li>Overovanie predpokladov, skúmanie alternatív a hľadanie praktických riešení, ktoré fungujú aj v rámci reálnych obmedzení.</li>
+                            <li>Stanovovanie priorít, zosúlaďovanie súperiacich priorít a protichodných požiadaviek a prispôsobovanie sa zmenám.</li>
+                            <li>Prepojenie komunikácie medzi biznisom a technickými tímami vrátane správy backlogu.</li>
+                        </ul>
+                        <p>Vývoj digitálneho produktu si vyžaduje rovnováhu medzi obchodnou víziou a technickou realitou. Na určenie správneho smerovania produktu je dôležité rozumieť jeho používateľom, ich potrebám aj podnikaniu ako celku. Stanovenie správnych priorít a dosiahnutie požadovaných cieľov si zároveň vyžaduje pochopenie technických obmedzení a schopnosť nachádzať funkčné kompromisy.</p>
+                        <p>Mám praktické skúsenosti s každou fázou životného cyklu digitálneho produktu. Rovnako plynule hovorím jazykom biznisu aj jazykom technológií. Viem sa na produkt pozrieť očami používateľa, nielen očami vývojára. Pri hľadaní riešení som vynaliezavá a opieram sa o dlhoročné skúsenosti so zvládaním zložitých výziev v podmienkach prísnych obmedzení.</p>
+                    </div>
+                </details>
             </div>
-            
+
             <div class="service-item">
-                <h3>Dátová stratégia, inžinierstvo a analytika</h3>
-                <p>Analýza existujúcich dát a možností ich využitia v podnikaní, identifikácia problémov s kvalitou dát a zlepšovanie ich konzistentnosti a spoľahlivosti. Návrh vhodnej dátovej architektúry, tvorba dátových tokov a integračných riešení, ako aj vývoj reportov a analytických výstupov, ktoré premieňajú komplexné informácie na zrozumiteľné a využiteľné poznatky. Premena roztrieštených dát na štruktúrovaný, transparentný a spoľahlivý základ pre lepšie obchodné rozhodnutia.</p>
+                <div class="service-summary">
+                    <h3>Dátová stratégia, inžinierstvo a analytika</h3>
+                    <p>Premena surových, neusporiadaných a veľmi rôznorodých dát z rozličných zdrojov na spoľahlivý základ pre rozhodovanie, ako aj na prehľadné reporty, ktoré poskytujú úplný obraz.</p>
+                </div>
+                <details class="service-more">
+                    <summary><span class="when-closed">Viac</span><span class="when-open">Menej</span><span class="sr-only">: Dátová stratégia, inžinierstvo a analytika</span></summary>
+                    <div class="service-text">
+                        <ul class="service-points card-points">
+                            <li>Zavádzanie postupov správy dát (data governance), zlepšovanie a kontrola kvality dát.</li>
+                            <li>Tvorba robustnej dátovej architektúry, ktorá zodpovedá skutočným požiadavkám a cieľom.</li>
+                            <li>Vývoj dátových pipeline a dátových tokov na presun a spracovanie veľkých objemov dát.</li>
+                            <li>Premena dát na reporty a poznatky relevantné pre podnikanie, ktoré umožňujú informované rozhodovanie.</li>
+                        </ul>
+                        <p>Dáta sú dnes dôležitejšie než kedykoľvek predtým. Sú základom mnohých digitálnych riešení vrátane AI. Dáta zároveň predstavujú významnú hodnotu, s ktorou sa spája aj povinnosť náležite ich chrániť.</p>
+                        <p>Všetky projekty, na ktorých som pracovala, tak či onak súviseli s dátami. Viem sa pozrieť pod povrch, porozumieť dátam a premeniť ich na niečo hodnotné. Pracovala som s citlivými dátami v prísne regulovaných odvetviach, preto sú pre mňa kvalita dát a ich náležitá ochrana viac než len prázdne slová.</p>
+                    </div>
+                </details>
             </div>
-            
+
             <div class="service-item">
-                <h3>Architektúra riešení a technologická stratégia</h3>
-                <p>Výber vhodných technológií a návrh riešení zodpovedajúcich obchodným potrebám. Návrh nových architektúr, zlepšovanie existujúcich riešení a podpora informovaného rozhodovania o technológiách pri zohľadnení funkčnosti, nákladov, škálovateľnosti a dlhodobej udržateľnosti.</p>
+                <div class="service-summary">
+                    <h3>Technologická stratégia a digitálna transformácia</h3>
+                    <p>Vývoj a implementácia účinných a nákladovo efektívnych digitálnych riešení prispôsobených potrebám podniku.</p>
+                </div>
+                <details class="service-more">
+                    <summary><span class="when-closed">Viac</span><span class="when-open">Menej</span><span class="sr-only">: Technologická stratégia a digitálna transformácia</span></summary>
+                    <div class="service-text">
+                        <ul class="service-points card-points">
+                            <li>Posudzovanie a výber technológií na základe existujúcich požiadaviek a obmedzení.</li>
+                            <li>Návrh architektúry riešení na koncepčnej aj detailnej úrovni.</li>
+                            <li>Reverzné inžinierstvo, modernizácia alebo nahradenie starších riešení.</li>
+                            <li>Riadenie technických iniciatív od koncepcie až po dodanie a koordinácia technických tímov a špecialistov.</li>
+                        </ul>
+                        <p>Výber správnych technológií pri existujúcich obmedzeniach – jedným z nich býva často rozpočet – môže byť skutočne zložitou úlohou. Dôležité je tu presné posúdenie a správne stanovenie priorít.</p>
+                        <p>Silné technické zázemie mi umožňuje pozerať sa na technológie nielen z pohľadu ich atraktívneho vonkajšku, ale aj zvnútra. Mnohé zo systémov, na ktorých som pracovala, boli v prevádzke dlhé roky. Z praxe viem, ako vytvárať technické riešenia, ktoré vydržia dlho, a ako ich správnym spôsobom ďalej rozvíjať.</p>
+                    </div>
+                </details>
             </div>
-            
+
             <div class="service-item">
-                <h3>Digitálna transformácia a modernizácia</h3>
-                <p>Analýza zastaraných systémov, identifikácia nedostatkov v oblasti podnikových procesov a technológií a odhaľovanie príležitostí na zlepšenie a zavádzanie nových technológií. Tvorba praktických plánov transformácie, posudzovanie a integrácia vhodných riešení a vyhodnocovanie dosiahnutých výsledkov s cieľom zabezpečiť prínos pre podnikanie pri zohľadnení rizík a technických obmedzení.</p>
-            </div>
-            
-            <div class="service-item">
-                <h3>Technologické líderstvo a riadenie realizácie</h3>
-                <p>Prepájanie obchodných cieľov s ich technickou realizáciou. Zlaďovanie zainteresovaných strán, vedenie a mentoring tímov a riadenie iniciatív od prvotného nápadu až po implementáciu. Poskytovanie strategického smerovania a zabezpečovanie toho, aby riešenia prinášali skutočnú hodnotu pre podnikanie.</p>
+                <div class="service-summary">
+                    <h3>Stratégia a zavádzanie riešení AI</h3>
+                    <p>Identifikácia praktických prípadov použitia, v ktorých môže AI priniesť skutočnú obchodnú hodnotu, a podpora vo všetkých fázach implementácie AI riešenia.</p>
+                </div>
+                <details class="service-more">
+                    <summary><span class="when-closed">Viac</span><span class="when-open">Menej</span><span class="sr-only">: Stratégia a zavádzanie riešení AI</span></summary>
+                    <div class="service-text">
+                        <ul class="service-points card-points">
+                            <li>Praktické posúdenie prípadov použitia AI vrátane prínosov, nákladov a rizík.</li>
+                            <li>Hľadanie jednoduchších a lacnejších alternatív, ktoré dokážu daný problém vyriešiť bez použitia AI.</li>
+                            <li>Príprava dát na použitie v AI riešeniach.</li>
+                            <li>Implementácia nových alebo optimalizácia existujúcich AI riešení vrátane zaškolenia zamestnancov, ktorí s nimi budú pracovať.</li>
+                        </ul>
+                        <p>O AI dnes hovoria všetci a všetci hľadajú spôsoby, ako ju využiť vo vlastných procesoch. Rôzne AI technológie ponúkajú široké možnosti, no prinášajú aj vlastné riziká.</p>
+                        <p>Vďaka svojmu akademickému vzdelaniu a technickým skúsenostiam podrobne rozumiem tomu, ako AI technológie vrátane neurónových sietí a veľkých jazykových modelov (LLM) skutočne fungujú. Rovnako dobre poznám ich možnosti, obmedzenia aj slabé miesta. Pri výbere a nasadzovaní AI riešení sa vždy opieram o fakty a reálny prínos, nie o marketingový hype okolo umelej inteligencie.</p>
+                    </div>
+                </details>
             </div>
         </div>
     </section>
 
-    <!-- ABOUT GENERAL -->
-    <section id="expertise" class="about-general dark">
-        <h2 id="block-heading">Oblasti odbornosti</h2>
-        
-		<div class="expertise-columns">
-			<div class="expertise-left">
-				<div class="skills-list">
-					<b>Leadership a medzifunkčné zručnosti:</b>
-					<ul>
-						<li>Strategické plánovanie a definovanie roadmapy</li>
-						<li>Plánovanie projektov a riadenie dodávky</li>
-						<li>Komunikácia a riadenie zainteresovaných strán</li>
-						<li>Spolupráca naprieč tímami a oddeleniami</li>
-						<li>Agilné a vodopádové metodiky</li>
-						<li>Prioritizácia a správa backlogu</li>
-						<li>Vedenie tímov, mentoring a zdieľanie znalostí</li>
-						<li>Zodpovednosť za dodávku od začiatku až po nasadenie</li>
-						<li>Riadenie zmien a organizačná transformácia</li>
-						<li>Rozhodovanie v podmienkach neistoty</li>
-					</ul>
-					<b>Biznis analýza:</b>
-					<ul>
-						<li>Získavanie, analýza a správa požiadaviek</li>
-						<li>Analýza a optimalizácia biznis procesov</li>
-						<li>Modelovanie pracovných tokov a interakcií systémov</li>
-						<li>Funkčné špecifikácie, use case scenáre a definícia funkcionalít</li>
-						<li>Analýza dopadov a hodnotenie riešení</li>
-						<li>Facilitácia workshopov a zosúladenie zainteresovaných strán</li>
-						<li>Sledovateľnosť požiadaviek naprieč životným cyklom vývoja softvéru</li>
-						<li>Technická dokumentácia a komunikácia</li>
-					</ul>
-					<b>Umelá inteligencia a strojové učenie:</b>
-					<ul>
-						<li>Vývoj a trénovanie neurónových sietí</li>
-						<li>Vývoj softvéru s podporou AI</li>
-						<li>Návrh a implementácia chatbotov a AI agentov</li>
-						<li>Prompt engineering a optimalizácia promptov</li>
-						<li>Hodnotenie a adopcia AI riešení</li>
-						<li>Integrácia AI a automatizácia biznis procesov</li>
-					</ul>
-					<b>Dátová architektúra a dátové inžinierstvo:</b>
-					<ul>
-						<li>Dátová architektúra a modelovanie dát</li>
-						<li>SQL a NoSQL databázy</li>
-						<li>Návrh a optimalizácia ETL/ELT procesov</li>
-						<li>Vývoj a orchestrácia dátových pipeline</li>
-						<li>Riešenia dátových skladov a dátových jazier</li>
-						<li>Integrácia dát naprieč systémami</li>
-						<li>Kvalita dát a dátová governance</li>
-						<li>Optimalizácia dotazov a výkonu</li>
-						<li>Monitoring a riešenie problémov v dátových procesoch</li>
-					</ul>
-					<b>Dátová analýza a dátová veda:</b>
-					<ul>
-						<li>Zber, príprava a validácia dát</li>
-						<li>Exploratívna analýza dát a deskriptívna štatistika</li>
-						<li>Identifikácia vzorov, trendov a anomálií</li>
-						<li>Štatistická analýza a testovanie hypotéz</li>
-						<li>Predikčné modelovanie a prognózovanie</li>
-						<li>Definovanie KPI a meranie výkonnosti</li>
-						<li>Biznis a operatívny reporting</li>
-						<li>Ad-hoc analytické analýzy</li>
-					</ul>
-				</div>
-			</div>
-			<div class="expertise-right">
-				<div class="skills-list">
-					<b>Softvérová architektúra:</b>
-					<ul>
-						<li>Návrh systémovej a softvérovej architektúry</li>
-						<li>Hodnotenie a výber technológií</li>
-						<li>Domain-Driven Design (DDD)</li>
-						<li>Distribuované a mikroslužbové architektúry</li>
-						<li>Event-driven a asynchrónne systémy</li>
-						<li>API-first a integračné architektúry</li>
-						<li>Cloud-native a serverless riešenia</li>
-						<li>Návrh škálovateľnosti, dostupnosti a odolnosti voči zlyhaniam</li>
-					</ul>
-					<b>Softvérové inžinierstvo:</b>
-					<ul>
-						<li>Kompletný životný cyklus vývoja softvéru (SDLC)</li>
-						<li>Objektovo orientované, funkcionálne a modulárne princípy návrhu</li>
-						<li>Dátové štruktúry a algoritmy</li>
-						<li>Debugging, riešenie problémov a analýza koreňových príčin</li>
-						<li>Optimalizácia výkonu a znižovanie technického dlhu</li>
-						<li>Modernizácia legacy systémov</li>
-						<li>Vývoj webových aplikácií</li>
-						<li>Vývoj API a integračných riešení</li>
-						<li>Automatizované testovanie</li>
-						<li>CI/CD a automatizácia nasadzovania</li>
-						<li>Produkčná podpora a riešenie incidentov</li>
-					</ul>
-					<b>Technológie a nástroje:</b>
-                    <ul class="tech-list">
-                        <li><b>Cloudové technológie:</b> AWS, Azure, Oracle Cloud</li>
-                        <li><b>Programovacie jazyky:</b> JavaScript, C#, Java, Python, PHP, Delphi, C++</li>
-                        <li><b>Webové technológie:</b> ASP.NET, Oracle APEX, HTML, CSS, Bootstrap, Angular, jQuery</li>
-                        <li><b>API:</b> SOAP, REST, RESTful, GraphQL</li>
-                        <li><b>Databázy:</b> Oracle, MySQL, MS SQL Server, PostgreSQL, MongoDB, DynamoDB; SQL, PL/SQL</li>
-                        <li><b>Spracovanie dát a distribuované systémy:</b> Apache Kafka, Apache Spark, Databricks, Hadoop, Amazon Kinesis, AWS Glue</li>
-                        <li><b>ETL/ELT a orchestrácia:</b> dbt, Oracle Data Integrator (ODI), Apache Airflow</li>
-                        <li><b>Dátové sklady a úložiská dát:</b> Snowflake, Amazon S3, Amazon Athena, Amazon Redshift</li>
-                        <li><b>BI nástroje a reporting:</b> Oracle BI, Power BI, Tableau, Qlik</li>
-                        <li><b>Diagramy/architektúra:</b> ER, UML, Flowchart, BPMN diagramy</li>
-                        <li><b>Správa verzií:</b> Git, SVN</li>
-                        <li><b>CI/CD pipelines:</b> Jenkins, GitHub Actions</li>
-                        <li><b>Riadenie projektov:</b> JIRA, Confluence, Redmine, DevOps</li>
-                        <li><b>Operačné systémy:</b> Windows, Linux</li>
-                    </ul>
-				</div>
-			</div>
-		</div>
-    </section>
-
     <!-- WORK EXPIRIENCE -->
-    <section id="projects" class="contents light">
+    <section id="projects" class="contents dark">
         <h2>Projekty</h2>
 
         <div class="content-item project-card">
             <h3>
                 <span class="date">2026</span>
+                <span class="project-title">Portál EURES</span>
             </h3>
             <div class="project-intro">
-                <p class="project-list-label">Projekty</p>
                 <ul class="project-list">
-                    <li>Strategický rozvoj a modernizácia rozsiahleho informačného portálu podporujúceho vyhľadávanie zamestnania a pracovnú mobilitu v rámci Európskej únie.</li>
+                    <li>Strategický rozvoj a modernizácia <a href="https://eures.europa.eu/index_sk" target="_blank">portálu EURES</a> – rozsiahleho informačného portálu podporujúceho hľadanie zamestnania a pracovnú mobilitu v rámci Európskej únie.</li>
                 </ul>
             </div>
             <div class="project-description">
@@ -354,18 +325,18 @@
             </div>
             <p class="project-list-label achievement-label">Kľúčové príspevky</p>
             <div class="career-cards">
-                <div class="career-card" data-metric="120+"><p>Vykonávala dátové analýzy a vytvorila analytické dashboardy pre systém merania výkonnosti EURES, pokrývajúce 18 ukazovateľov výkonnosti a viac ako 120 metrík.</p></div>
-                <div class="career-card" data-metric="10"><p>Optimalizovala interné procesy a štandardizovala riadenie požiadaviek v tíme 10 zainteresovaných osôb prostredníctvom štruktúrovaných workshopov a jednotnej dokumentácie, čím zlepšila koordináciu medzi biznisovými a technickými tímami.</p></div>
-                <div class="career-card" data-metric="30+"><p>Viedla medzirezortné iniciatívy zahŕňajúce 4 samostatné skupiny používateľov a pretavila ich potreby do viacerých funkcionalít definovaných prostredníctvom viac ako 30 funkčných požiadaviek na vysokej úrovni.</p></div>
+                <div class="career-card" data-metric="120+"><div><p class="metric-label">metrík v jednom dashboarde</p><p>Vykonávala som dátové analýzy a vytvorila analytické dashboardy pre systém merania výkonnosti EURES, pokrývajúce 18 ukazovateľov výkonnosti a viac ako 120 metrík.</p></div></div>
+                <div class="career-card" data-metric="10"><div><p class="metric-label">pohľadov, jedna spoločná vízia</p><p>Optimalizovala som interné procesy a štandardizovala riadenie požiadaviek v tíme 10 zainteresovaných osôb prostredníctvom štruktúrovaných workshopov a jednotnej dokumentácie, čím som zlepšila koordináciu medzi biznisovými a technickými tímami.</p></div></div>
+                <div class="career-card" data-metric="30+"><div><p class="metric-label">požiadaviek na vysokej úrovni</p><p>Viedla som medzitímové iniciatívy zahŕňajúce 4 samostatné skupiny používateľov a pretavila ich potreby do viacerých funkcionalít definovaných prostredníctvom viac ako 30 funkčných požiadaviek na vysokej úrovni.</p></div></div>
             </div>
         </div>
 
         <div class="content-item project-card">
             <h3>
                 <span class="date">2024 - 2026</span>
+                <span class="project-title">Doprava a logistika pre maloobchod</span>
             </h3>
             <div class="project-intro">
-                <p class="project-list-label">Projekty</p>
                 <ul class="project-list">
                     <li>Systém riadenia dopravy a logistiky pre veľký supermarketový reťazec.</li>
                 </ul>
@@ -386,17 +357,17 @@
             </div>
             <p class="project-list-label achievement-label">Kľúčové úspechy</p>
             <div class="career-cards">
-                <div class="career-card" data-metric="2"><p>Viedla komplexnú realizáciu dvoch náhrad zastaraných systémov od úvodnej analýzy až po nasadenie, vrátane riadenia požiadaviek, návrhu riešenia, dátovej architektúry a implementácie, pri zachovaní kontinuity prevádzky. Obe riešenia boli dodané v priebehu 2 až 3 mesiacov.</p></div>
-                <div class="career-card" data-metric="80%+"><p>Vyvíjala som reportingové riešenia, ktoré zabezpečili prehľad o viac ako 80 % prevádzkových procesov a umožnili efektívnejšie monitorovanie a rozhodovanie na základe dát.</p></div>
+                <div class="career-card" data-metric="2"><div><p class="metric-label">nahradené zastarané systémy</p><p>Viedla som komplexnú realizáciu dvoch náhrad zastaraných systémov od úvodnej analýzy až po nasadenie, vrátane riadenia požiadaviek, návrhu riešenia, dátovej architektúry a implementácie, pri zachovaní kontinuity prevádzky. Obe riešenia boli dodané v priebehu 2 až 3 mesiacov.</p></div></div>
+                <div class="career-card" data-metric="80%+"><div><p class="metric-label">procesov pod dohľadom</p><p>Vyvíjala som reportingové riešenia, ktoré zabezpečili prehľad o viac ako 80 % prevádzkových procesov a umožnili efektívnejšie monitorovanie a rozhodovanie na základe dát.</p></div></div>
             </div>
         </div>
 
         <div class="content-item project-card">
             <h3>
                 <span class="date">2017 - 2024</span>
+                <span class="project-title">Dôchodkové a sociálne systémy</span>
             </h3>
             <div class="project-intro">
-                <p class="project-list-label">Projekty</p>
                 <ul class="project-list">
                     <li>Centralizovaný systém pre prideľovanie a vyplácanie dôchodkov pre Dôchodkový fond Ukrajiny.</li>
                     <li>Centralizovaný dispečerský a monitorovací systém pre vyplácanie sociálnych dávok z rôznych systémov.</li>
@@ -424,18 +395,18 @@
             </div>
             <p class="project-list-label achievement-label">Kľúčové príspevky</p>
             <div class="career-cards">
-                <div class="career-card" data-metric="50%+"><p>Viedla migráciu vysokozaťažového dôchodkového systému z Oracle APEX na ASP.NET, pričom zabezpečila 100 % zachovanie funkčnosti a zlepšila výkon najkritickejších procesov o viac ako 50 %.</p></div>
-                <div class="career-card" data-metric="50-70%"><p>Návrh dátových skladov, ktoré skrátili čas generovania reportov o 50–70% a zlepšili stabilitu systému pri špičkovej záťaži.</p></div>
-                <div class="career-card" data-metric="30%+"><p>Vybudovanie centralizovaného dispečerského a monitorovacieho systému pre vyplácanie sociálnych dávok, ktorý znížil manuálnu operatívu o 30%+.</p></div>
+                <div class="career-card" data-metric="50%+"><div><p class="metric-label">vyšší výkon procesov</p><p>Viedla som migráciu vysokozaťažového dôchodkového systému z Oracle APEX na ASP.NET, pričom som zabezpečila 100 % zachovanie funkčnosti a zlepšila výkon najkritickejších procesov o viac ako 50 %.</p></div></div>
+                <div class="career-card" data-metric="50-70%"><div><p class="metric-label">rýchlejšie generovanie reportov</p><p>Návrh dátových skladov, ktoré skrátili čas generovania reportov o 50–70% a zlepšili stabilitu systému pri špičkovej záťaži.</p></div></div>
+                <div class="career-card" data-metric="30%+"><div><p class="metric-label">menej manuálnej práce</p><p>Vybudovanie centralizovaného dispečerského a monitorovacieho systému pre vyplácanie sociálnych dávok, ktorý znížil manuálnu operatívu o 30%+.</p></div></div>
             </div>
         </div>
 
         <div class="content-item project-card">
             <h3>
                 <span class="date">2011 - 2017</span>
+                <span class="project-title">Systémy pre call centrá a telefóniu</span>
             </h3>
             <div class="project-intro">
-                <p class="project-list-label">Projekty</p>
                 <ul class="project-list">
                     <li>IVR riešenia pre prichádzajúce a odchádzajúce hovory, podporujúce interné linky spoločnosti aj externé outsourcingové projekty, ako napríklad telefonické hlasovanie v súťaži Eurovision.</li>
                     <li>CRM systémy pre call centrá.</li>
@@ -465,9 +436,131 @@
             </div>
             <p class="project-list-label achievement-label">Kľúčové úspechy</p>
             <div class="career-cards">
-                <div class="career-card" data-metric="75%+"><p>Automatizácia interných procesov call centra, zníženie manuálnej práce o 75%+.</p></div>
-                <div class="career-card" data-metric="40%+"><p>Návrh jednotného dátového riešenia, ktoré zlepšilo výkon vyhľadávania dát o 40%+, umožnilo personalizáciu IVR a skrátilo čas spracovania hovorov o približne 20%.</p></div>
-                <div class="career-card" data-metric="80%+"><p>Vývoj outbound calling systému na platforme Asterisk, ktorý znížil náklady na infraštruktúru a rozšírenie softvéru o 80%+.</p></div>
+                <div class="career-card" data-metric="75%+"><div><p class="metric-label">menej manuálnej práce</p><p>Automatizácia interných procesov call centra, zníženie manuálnej práce o 75%+.</p></div></div>
+                <div class="career-card" data-metric="40%+"><div><p class="metric-label">rýchlejšie vyhľadávanie dát</p><p>Návrh jednotného dátového riešenia, ktoré zlepšilo výkon vyhľadávania dát o 40%+, umožnilo personalizáciu IVR a skrátilo čas spracovania hovorov o približne 20%.</p></div></div>
+                <div class="career-card" data-metric="80%+"><div><p class="metric-label">nižšie náklady</p><p>Vývoj outbound calling systému na platforme Asterisk, ktorý znížil náklady na infraštruktúru a rozšírenie softvéru o 80%+.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AREAS OF EXPERTISE -->
+    <section id="expertise" class="contents light">
+        <h2>Oblasti odbornosti</h2>
+
+        <div class="expertise-grid">
+            <div class="expertise-item">
+                <h3>Leadership a medzifunkčné zručnosti</h3>
+                <ul class="card-points">
+                    <li>Strategické plánovanie a definovanie roadmapy</li>
+                    <li>Plánovanie projektov a riadenie dodávky</li>
+                    <li>Komunikácia a riadenie zainteresovaných strán</li>
+                    <li>Spolupráca naprieč tímami a oddeleniami</li>
+                    <li>Agilné a vodopádové metodiky</li>
+                    <li>Prioritizácia a správa backlogu</li>
+                    <li>Vedenie tímov, mentoring a zdieľanie znalostí</li>
+                    <li>Zodpovednosť za dodávku od začiatku až po nasadenie</li>
+                    <li>Riadenie zmien a organizačná transformácia</li>
+                    <li>Rozhodovanie v podmienkach neistoty</li>
+                </ul>
+            </div>
+            <div class="expertise-item">
+                <h3>Biznis analýza</h3>
+                <ul class="card-points">
+                    <li>Získavanie, analýza a správa požiadaviek</li>
+                    <li>Analýza a optimalizácia biznis procesov</li>
+                    <li>Modelovanie pracovných tokov a interakcií systémov</li>
+                    <li>Funkčné špecifikácie, use case scenáre a definícia funkcionalít</li>
+                    <li>Analýza dopadov a hodnotenie riešení</li>
+                    <li>Facilitácia workshopov a zosúladenie zainteresovaných strán</li>
+                    <li>Sledovateľnosť požiadaviek naprieč životným cyklom vývoja softvéru</li>
+                    <li>Technická dokumentácia a komunikácia</li>
+                </ul>
+            </div>
+            <div class="expertise-item">
+                <h3>Umelá inteligencia a strojové učenie</h3>
+                <ul class="card-points">
+                    <li>Vývoj a trénovanie neurónových sietí</li>
+                    <li>Vývoj softvéru s podporou AI</li>
+                    <li>Návrh a implementácia chatbotov a AI agentov</li>
+                    <li>Prompt engineering a optimalizácia promptov</li>
+                    <li>Hodnotenie a adopcia AI riešení</li>
+                    <li>Integrácia AI a automatizácia biznis procesov</li>
+                </ul>
+            </div>
+            <div class="expertise-item">
+                <h3>Dátová architektúra a dátové inžinierstvo</h3>
+                <ul class="card-points">
+                    <li>Dátová architektúra a modelovanie dát</li>
+                    <li>SQL a NoSQL databázy</li>
+                    <li>Návrh a optimalizácia ETL/ELT procesov</li>
+                    <li>Vývoj a orchestrácia dátových pipeline</li>
+                    <li>Riešenia dátových skladov a dátových jazier</li>
+                    <li>Integrácia dát naprieč systémami</li>
+                    <li>Kvalita dát a dátová governance</li>
+                    <li>Optimalizácia dotazov a výkonu</li>
+                    <li>Monitoring a riešenie problémov v dátových procesoch</li>
+                </ul>
+            </div>
+            <div class="expertise-item">
+                <h3>Dátová analýza a dátová veda</h3>
+                <ul class="card-points">
+                    <li>Zber, príprava a validácia dát</li>
+                    <li>Exploratívna analýza dát a deskriptívna štatistika</li>
+                    <li>Identifikácia vzorov, trendov a anomálií</li>
+                    <li>Štatistická analýza a testovanie hypotéz</li>
+                    <li>Predikčné modelovanie a prognózovanie</li>
+                    <li>Definovanie KPI a meranie výkonnosti</li>
+                    <li>Biznis a operatívny reporting</li>
+                    <li>Ad-hoc analytické analýzy</li>
+                </ul>
+            </div>
+            <div class="expertise-item">
+                <h3>Softvérová architektúra</h3>
+                <ul class="card-points">
+                    <li>Návrh systémovej a softvérovej architektúry</li>
+                    <li>Hodnotenie a výber technológií</li>
+                    <li>Domain-Driven Design (DDD)</li>
+                    <li>Distribuované a mikroslužbové architektúry</li>
+                    <li>Event-driven a asynchrónne systémy</li>
+                    <li>API-first a integračné architektúry</li>
+                    <li>Cloud-native a serverless riešenia</li>
+                    <li>Návrh škálovateľnosti, dostupnosti a odolnosti voči zlyhaniam</li>
+                </ul>
+            </div>
+            <div class="expertise-item">
+                <h3>Softvérové inžinierstvo</h3>
+                <ul class="card-points">
+                    <li>Kompletný životný cyklus vývoja softvéru (SDLC)</li>
+                    <li>Objektovo orientované, funkcionálne a modulárne princípy návrhu</li>
+                    <li>Dátové štruktúry a algoritmy</li>
+                    <li>Debugging, riešenie problémov a analýza koreňových príčin</li>
+                    <li>Optimalizácia výkonu a znižovanie technického dlhu</li>
+                    <li>Modernizácia legacy systémov</li>
+                    <li>Vývoj webových aplikácií</li>
+                    <li>Vývoj API a integračných riešení</li>
+                    <li>Automatizované testovanie</li>
+                    <li>CI/CD a automatizácia nasadzovania</li>
+                    <li>Produkčná podpora a riešenie incidentov</li>
+                </ul>
+            </div>
+            <div class="expertise-item">
+                <h3>Technológie a nástroje</h3>
+                <ul class="card-points">
+                    <li><b>Cloudové technológie:</b> AWS, Azure, Oracle Cloud</li>
+                    <li><b>Programovacie jazyky:</b> JavaScript, C#, Java, Python, PHP, Delphi, C++</li>
+                    <li><b>Webové technológie:</b> ASP.NET, Oracle APEX, HTML, CSS, Bootstrap, Angular, jQuery</li>
+                    <li><b>API:</b> SOAP, REST, RESTful, GraphQL</li>
+                    <li><b>Databázy:</b> Oracle, MySQL, MS SQL Server, PostgreSQL, MongoDB, DynamoDB; SQL, PL/SQL</li>
+                    <li><b>Spracovanie dát a distribuované systémy:</b> Apache Kafka, Apache Spark, Databricks, Hadoop, Amazon Kinesis, AWS Glue</li>
+                    <li><b>ETL/ELT a orchestrácia:</b> dbt, Oracle Data Integrator (ODI), Apache Airflow</li>
+                    <li><b>Dátové sklady a úložiská dát:</b> Snowflake, Amazon S3, Amazon Athena, Amazon Redshift</li>
+                    <li><b>BI nástroje a reporting:</b> Oracle BI, Power BI, Tableau, Qlik</li>
+                    <li><b>Diagramy/architektúra:</b> ER, UML, Flowchart, BPMN diagramy</li>
+                    <li><b>Správa verzií:</b> Git, SVN</li>
+                    <li><b>CI/CD pipelines:</b> Jenkins, GitHub Actions</li>
+                    <li><b>Riadenie projektov:</b> JIRA, Confluence, Redmine, DevOps</li>
+                    <li><b>Operačné systémy:</b> Windows, Linux</li>
+                </ul>
             </div>
         </div>
     </section>
@@ -495,55 +588,127 @@
 
     <!-- CONTACTS -->
     <section id="contact" class="contents light">
-        <h2>Kontaktné informácie</h2>
+        <h2>Kontaktujte ma</h2>
 
-        <div class="content-item">
-            <p>
-                <a class="external-icon" aria-label="Poloha">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="currentColor"/>
-                    </svg>
-                    <span class="sr-only">Poloha</span>
-                </a>
-                <span class="contact-text">Bratislava, Slovensko</span>
-            </p>
-            <p>
-                <a class="external-icon" href="https://www.linkedin.com/in/julia-gasanova-733200255/" target="_blank" rel="noopener noreferrer" aria-label="Profil na LinkedIn">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.268c-.966 0-1.75-.792-1.75-1.768s.784-1.768 1.75-1.768 1.75.792 1.75 1.768-.784 1.768-1.75 1.768zm13.5 11.268h-3v-5.604c0-1.337-.026-3.059-1.865-3.059-1.867 0-2.153 1.459-2.153 2.967v5.696h-3v-10h2.881v1.367h.041c.401-.761 1.379-1.565 2.838-1.565 3.035 0 3.596 1.997 3.596 4.593v5.605z" fill="currentColor"/>
-                    </svg>
-                    <span class="sr-only">Profil na LinkedIn</span>
-                </a>
-                <span class="contact-text">Kontaktujte ma na <a href="https://www.linkedin.com/in/julia-gasanova-733200255/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
-            </p>
-            <p>
-                <a class="external-icon" href="mailto:julia.gasanova.eu@gmail.com" aria-label="Email">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="currentColor"/>
-                    </svg>
-                    <span class="sr-only">Email</span>
-                </a>
-                <span class="contact-text">Napíšte mi na <a href="mailto:julia.gasanova.eu@gmail.com">julia.gasanova.eu@gmail.com</a></span>
-            </p>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>Miesto a dostupnosť</h3>
+                <ul class="contact-list">
+                    <li>
+                        <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></span>
+                        <div>
+                            <p class="contact-value">Žijem v Bratislave</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.75-13h-1.5v6l5.2 3.1.75-1.25-4.45-2.65V7z"/></svg></span>
+                        <div>
+                            <p class="contact-value">Stredoeurópsky čas</p>
+                            <p class="contact-note local-time">UTC+1, v lete UTC+2</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A8 8 0 0 1 5.07 16zm2.95-8H5.07A8 8 0 0 1 9.4 4.44 15.7 15.7 0 0 0 8.02 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82A13.9 13.9 0 0 1 12 19.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.6 14.6 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38z"/></svg></span>
+                        <div>
+                            <p class="contact-value">Služby poskytujem na diaľku po celom svete</p>
+                            <p class="contact-note">Pracovný čas viem čiastočne alebo úplne prispôsobiť iným časovým pásmam</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="contact-card">
+                <h3>Priamy kontakt</h3>
+                <ul class="contact-list">
+                    <li>
+                        <button type="button" class="contact-icon" data-contact="email" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></button>
+                        <div>
+                            <p class="contact-note">E-mail</p>
+                            <p class="contact-value"><button type="button" class="contact-link" data-contact="email" data-copy aria-label="Napísať e-mail"><span class="contact-glyphs" aria-hidden="true" translate="no">&#xF31E;&#xF799;&#xE433;&#xF226;&#xE525;&#xE4E0;&#xE12D;&#xEE94;&#xE956;&#xE9C2;&#xEC8A;&#xE3F9;&#xEE88;&#xEEDD;&#xF8A7;&#xEC9D;&#xE96C;&#xEF09;&#xF752;&#xF3FA;&#xEACE;&#xF67B;&#xF4E2;&#xE08A;&#xEBEA;&#xF2B3;&#xF684;</span></button></p>
+                        </div>
+                    </li>
+                    <li>
+                        <button type="button" class="contact-icon" data-contact="phone" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button>
+                        <div>
+                            <p class="contact-note">Telefón</p>
+                            <p class="contact-value"><button type="button" class="contact-link" data-contact="phone" data-copy aria-label="Zavolať"><span class="contact-glyphs" aria-hidden="true" translate="no">&#xF52F;&#xE5CC;&#xE362;&#xE1B8;&#xF3A9;&#xF530;&#xEAB0;&#xED2B;&#xF1E7;&#xF8CE;&#xF829;&#xE0D0;&#xF246;&#xEEF6;&#xEE42;&#xF6CD;&#xEE40;</span></button></p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="contact-card">
+                <h3>Na sociálnych sieťach</h3>
+                <ul class="contact-list">
+                    <li>
+                        <a class="contact-icon" href="https://www.linkedin.com/in/julia-gasanova-733200255/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.268c-.966 0-1.75-.792-1.75-1.768s.784-1.768 1.75-1.768 1.75.792 1.75 1.768-.784 1.768-1.75 1.768zm13.5 11.268h-3v-5.604c0-1.337-.026-3.059-1.865-3.059-1.867 0-2.153 1.459-2.153 2.967v5.696h-3v-10h2.881v1.367h.041c.401-.761 1.379-1.565 2.838-1.565 3.035 0 3.596 1.997 3.596 4.593v5.605z"/></svg></a>
+                        <div>
+                            <p class="contact-note">LinkedIn</p>
+                            <p class="contact-value"><a href="https://www.linkedin.com/in/julia-gasanova-733200255/" target="_blank" rel="noopener noreferrer">Julia Gasanova</a></p>
+                        </div>
+                    </li>
+                    <li>
+                        <button type="button" class="contact-icon" data-contact="telegram" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+                        <div>
+                            <p class="contact-note">Telegram</p>
+                            <p class="contact-value"><button type="button" class="contact-link" data-contact="telegram" data-copy aria-label="Napísať na Telegrame"><span class="contact-glyphs" aria-hidden="true" translate="no">&#xE69D;&#xE91F;&#xECFB;&#xE6B0;&#xE69F;&#xEF56;&#xE346;&#xF8D9;&#xF7D7;&#xF446;&#xE0DA;&#xEAB7;&#xF563;&#xF866;&#xF0CC;&#xF60A;&#xEE5A;</span></button></p>
+                        </div>
+                    </li>
+                    <!-- X: copy the LinkedIn list item above -->
+                </ul>
+            </div>
         </div>
     </section>
 
     <footer class="main-footer">
         <div>
-            <p class="legal-info">Podnikám na základe živnostenského oprávnenia v rámci Európskeho hospodárskeho priestoru (EHP).</p>
+            <div class="legal-details" data-nosnippet>
+                <!-- Drawn by fonts/footer-glyphs.woff2; see "Business details" in contact.js -->
+                <div class="legal-glyphs" aria-hidden="true" translate="no">
+                    <p>&#xEF19;&#xE3B0;&#xF06C;&#xED8D;&#xEC97;&#xF2A9; &#xE12E;&#xE412;&#xF888;&#xE10C;&#xF2F9;&#xF200;&#xF127;&#xEBF8; &#xE9C0; &#xEFAA;&#xEE3B;&#xEEE6;&#xEE84;&#xF0CA;&#xEC3E; &#xEE3C;&#xEE42;&#xE92D;&#xF05F;&#xF201;&#xE468;&#xE546;&#xE59E;&#xE78C;&#xE769;&#xEAE6; &#xECE4;&#xEC42;&#xEC6E;&#xEFF4;&#xE2FC;&#xF000;&#xE031;&#xF2E5;&nbsp;&#xE297;&#xF014;&#xEFAC;&#xE30C; &#xEB70;&#xE01A;&#xF8CC;&nbsp;&#xE8B3;&#xEBD6; &#xE6FE;&#xE989;&#xF469;&#xF01B;&#xF412;</p>
+                    <p>&#xF0A1;&#xEBA4;&#xED8E;&#xF62E; &#xF529;&#xEA97;&nbsp;&#xF600;&#xE1F2;&#xE986;&nbsp;&#xE18E;&#xF22D;&#xE97D; &#xF285; &#xE607;&#xE24E; &#xF2B2;&#xF7ED;&#xE47F;&#xEDC8; &#xF7C0;&#xEB1C;&#xE7F4;&#xF545;&#xE6B0;&#xEB8D;&#xF3FF;&#xF4CE;&#xF641;&#xE61B;&#xE4E3;&#xE200;</p>
+                    <p>&#xE7D5;&#xE9D6;&#xF3AA;&#xF4A5;&#xF610;&#xE9F4;&#xF03A;&#xE743; &#xE3C2; &#xE496;&#xE9B6;&#xF45D;&#xE1D7;&#xF899;&#xF860;&#xE976;&#xE6EA;&#xE897;&#xE955;&#xED26;&#xE1DF;&#xF513; &#xF45A;&#xF4F4;&#xF3A3;&#xE580;&#xE008;&#xEE34;&#xF2F2;&#xF206; &#xEDD8;&#xEB6D;&#xEE45;&#xF153;&#xF82C;&#xE40D;&#xEB93;&#xE1C1;&#xEB5F; &#xF3CA;&#xEC1F;&#xF258;&#xE4AA;&#xF470; &#xF160;&#xE82D;&#xF771;&#xEA22;&#xE055;&#xE1BD; &#xEFD0;&#xF4DE;&nbsp;&#xEEF9;&#xE12A;&#xEA9F;&#xF5FA;&#xE69D;&#xE3E4;&#xEE1A;&#xE312;&#xE948;</p>
+                </div>
+                <noscript><p class="sr-only">Identifikačné údaje podnikateľa poskytnem na požiadanie e-mailom.</p></noscript>
+            </div>
         </div>
         <div>
             <p><a href="privacy.html" class="privacy-link" onclick="window.open(this.href, 'privacyPopup', 'width=600,height=400,scrollbars=yes,resizable=yes'); return false;">Zásady ochrany osobných údajov</a></p>
         </div>
     </footer>
 
-    <a class="floating-email-btn" href="mailto:julia.gasanova.eu@gmail.com" aria-label="Email Julia">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-        </svg>
-    </a>
+    <!-- Chat button with the ways to get in touch; opened by script.js section 7 -->
+    <div class="chat">
+        <div id="chat-menu" class="chat-menu" role="group" aria-label="Možnosti kontaktu" hidden>
+            <p class="chat-title">Ako sa chcete spojiť?</p>
+            <button type="button" class="chat-option" data-contact="email" aria-label="Napísať e-mail">
+                <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
+                <span class="chat-option-text">
+                    <span class="chat-option-name">E-mail</span>
+                    <span class="contact-glyphs" aria-hidden="true" translate="no">&#xF31E;&#xF799;&#xE433;&#xF226;&#xE525;&#xE4E0;&#xE12D;&#xEE94;&#xE956;&#xE9C2;&#xEC8A;&#xE3F9;&#xEE88;&#xEEDD;&#xF8A7;&#xEC9D;&#xE96C;&#xEF09;&#xF752;&#xF3FA;&#xEACE;&#xF67B;&#xF4E2;&#xE08A;&#xEBEA;&#xF2B3;&#xF684;</span>
+                </span>
+            </button>
+            <button type="button" class="chat-option" data-contact="phone" aria-label="Zavolať">
+                <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>
+                <span class="chat-option-text">
+                    <span class="chat-option-name">Telefón</span>
+                    <span class="contact-glyphs" aria-hidden="true" translate="no">&#xF52F;&#xE5CC;&#xE362;&#xE1B8;&#xF3A9;&#xF530;&#xEAB0;&#xED2B;&#xF1E7;&#xF8CE;&#xF829;&#xE0D0;&#xF246;&#xEEF6;&#xEE42;&#xF6CD;&#xEE40;</span>
+                </span>
+            </button>
+            <button type="button" class="chat-option" data-contact="telegram" aria-label="Napísať na Telegrame">
+                <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></span>
+                <span class="chat-option-text">
+                    <span class="chat-option-name">Telegram</span>
+                    <span class="contact-glyphs" aria-hidden="true" translate="no">&#xE69D;&#xE91F;&#xECFB;&#xE6B0;&#xE69F;&#xEF56;&#xE346;&#xF8D9;&#xF7D7;&#xF446;&#xE0DA;&#xEAB7;&#xF563;&#xF866;&#xF0CC;&#xF60A;&#xEE5A;</span>
+                </span>
+            </button>
+        </div>
+        <button type="button" class="chat-button" aria-expanded="false" aria-controls="chat-menu" aria-label="Možnosti kontaktu">
+            <svg class="chat-icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg>
+            <svg class="chat-icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+    </div>
 	
-	<script src="../scripts/script.js"></script>
+	<script src="../scripts/contact.js?v=20261226-13"></script>
+	<script src="../scripts/script.js?v=20261227-2"></script>
 
 </body>
 </html>
