@@ -2305,12 +2305,12 @@ button.contact-icon:hover {
 }
 
 
-/* --- Landing hero: headline, introduction, two actions, portrait --------- */
+/* --- Landing hero: name, introduction, two actions, portrait --------- */
 
 .hero-landing {
   display: flex;
   flex-direction: column;
-  min-height: 720px;
+  min-height: 670px;
   padding: 80px var(--section-pad-x) calc(var(--layer-radius) + 36px);
 }
 
@@ -2351,22 +2351,11 @@ button.contact-icon:hover {
 
 .hero-landing .hero-name {
   display: block;
-  margin-bottom: 8px;
   color: var(--accent-color);
   font-family: inherit;
   font-size: 30px;
   font-weight: 700;
   line-height: 1.2;
-}
-
-.hero-landing .hero-headline {
-  display: block;
-  color: var(--accent-muted);
-  font-family: inherit;
-  font-size: clamp(20px, 1.65vw, 26px);
-  font-weight: 600;
-  line-height: 1.4;
-  text-wrap: balance;
 }
 
 .hero-landing .hero-intro p {
@@ -2419,9 +2408,9 @@ button.contact-icon:hover {
   height: clamp(380px, 34vw, 500px);
 }
 
-/* Smaller or lower screens: the buttons move up under the headline, so that they
+/* Smaller or lower screens: the buttons move up under the name, so that they
    are always visible without scrolling */
-@media (max-width: 1180px), (max-height: 660px), (max-width: 1340px) and (max-height: 760px) {
+@media (max-width: 1180px), (max-height: 600px), (max-width: 1340px) and (max-height: 700px) {
   .hero-landing .hero-content {
     grid-template-areas:
       "text portrait"
@@ -2437,11 +2426,6 @@ button.contact-icon:hover {
   }
 
   .hero-landing .hero-content {
-    grid-template-rows: auto 1fr auto;
-    grid-template-areas:
-      "text portrait"
-      "actions portrait"
-      "intro intro";
     gap: 24px 36px;
   }
 
@@ -2451,7 +2435,7 @@ button.contact-icon:hover {
 }
 
 @media (max-width: 768px) {
-  /* One column: headline, buttons, portrait, introduction */
+  /* One column: name, buttons, portrait, introduction */
   .hero-landing .hero-content {
     grid-template-rows: none;
     grid-template-columns: minmax(0, 1fr);
@@ -2464,10 +2448,6 @@ button.contact-icon:hover {
 
   .hero-landing .hero-name {
     font-size: 25px;
-  }
-
-  .hero-landing .hero-headline {
-    font-size: clamp(16px, 4.6vw, 21px);
   }
 
   .hero-landing .hero-portrait img {
